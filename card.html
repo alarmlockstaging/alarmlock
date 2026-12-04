@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Mel Garcia — Director | Alarmlock Total Security</title>
-  <meta name="description" content="Digital calling card for Mel Garcia, Director at Alarmlock Total Security, East Tamaki, Auckland." />
+  <meta name="description" content="Digital calling card for Mel Garcia, Director at Alarmlock Total Security — Locks ■ Keys ■ Alarms ■ Remotes ■ CCTVs." />
   <style>
     :root {
       --red-primary: #D91E2A;
@@ -50,7 +50,7 @@
       background-color: var(--white);
       border-top: 8px solid var(--red-primary);
       border-bottom: 1px solid var(--gray-200);
-      padding: 20px 20px 15px;
+      padding: 20px 16px 15px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -65,13 +65,14 @@
     }
 
     .services-tagline {
-      margin-top: 10px;
-      font-size: 0.78rem;
+      margin-top: 11px;
+      font-size: clamp(0.68rem, 3.15vw, 0.83rem);
       font-weight: 800;
       color: var(--gray-900);
       letter-spacing: 0.01em;
-      display: flex;
-      flex-wrap: wrap;
+      display: inline-flex;
+      flex-wrap: nowrap;
+      white-space: nowrap;
       align-items: center;
       justify-content: center;
       gap: 6px;
@@ -79,8 +80,10 @@
 
     .services-tagline .sq {
       color: var(--red-primary);
-      font-size: 0.72rem;
+      font-size: 0.68em;
       line-height: 1;
+      display: inline-block;
+      transform: translateY(-0.5px);
     }
 
     /* Portrait Photo Slot for Mel Garcia */
@@ -273,16 +276,8 @@
   <main class="card-shell">
     <div class="brand-header">
       <img src="images/alarmlock-logo.png" alt="Alarmlock Total Security" class="brand-logo-img" />
-      <div class="services-tagline">
-        <span>Locks</span>
-        <span class="sq">&#9632;</span>
-        <span>Keys</span>
-        <span class="sq">&#9632;</span>
-        <span>Alarms</span>
-        <span class="sq">&#9632;</span>
-        <span>Remotes</span>
-        <span class="sq">&#9632;</span>
-        <span>CCTVs</span>
+      <div class="services-tagline" aria-label="Locks, Keys, Alarms, Remotes, CCTVs">
+        <span>Locks</span><span class="sq">&#9632;</span><span>Keys</span><span class="sq">&#9632;</span><span>Alarms</span><span class="sq">&#9632;</span><span>Remotes</span><span class="sq">&#9632;</span><span>CCTVs</span>
       </div>
     </div>
 
@@ -408,7 +403,8 @@
       city: "Auckland",
       postalCode: "2019",
       country: "New Zealand",
-      website: "https://www.alarmlock.co.nz"
+      website: "https://www.alarmlock.co.nz",
+      note: "Locks ■ Keys ■ Alarms ■ Remotes ■ CCTVs"
     };
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -444,6 +440,7 @@
           `EMAIL;TYPE=PREF,INTERNET:${CARD_PROFILE.email}`,
           `ADR;TYPE=WORK:;;${CARD_PROFILE.street};${CARD_PROFILE.suburb};${CARD_PROFILE.city};${CARD_PROFILE.postalCode};${CARD_PROFILE.country}`,
           `URL:${CARD_PROFILE.website}`,
+          `NOTE:${CARD_PROFILE.note}`,
           "END:VCARD"
         ].join("\r\n");
 

@@ -16,7 +16,7 @@
       --gray-600: #475569;
       --gray-800: #1E293B;
       --gray-900: #0F172A;
-      --card-w: 85.6mm;
+      --card-w: 86mm;
       --card-h: 54mm;
     }
 
@@ -326,7 +326,7 @@
       margin-right: 1mm;
     }
 
-    /* BACK SIDE: Alarmlock Logo + "Locks  ■ Keys ■ Alarms ■ Remotes ■ CCTVs" */
+    /* BACK SIDE: Alarmlock Logo + "Locks ■ Keys ■ Alarms ■ Remotes ■ CCTVs" */
     .back-brand-center {
       height: 100%;
       display: flex;
@@ -352,7 +352,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 1.6mm;
+      gap: 1.8mm;
       white-space: nowrap;
     }
 
@@ -446,7 +446,8 @@
       <div class="ctrl-group">
         <label for="cardSizeSelect">Card Dimensions</label>
         <select id="cardSizeSelect" class="ctrl-input">
-          <option value="85.6mm|54mm">CR80 / NFC Card Size (85.6 mm &times; 54 mm)</option>
+          <option value="86mm|54mm" selected>8.6 cm &times; 5.4 cm (86 mm &times; 54 mm)</option>
+          <option value="85.6mm|54mm">CR80 Standard (85.6 mm &times; 54 mm)</option>
           <option value="90mm|55mm">NZ Standard Business Card (90 mm &times; 55 mm)</option>
         </select>
       </div>
@@ -491,16 +492,8 @@
       <div class="calling-card" aria-label="Calling Card Back">
         <div class="back-brand-center">
           <img src="images/alarmlock-logo.png" alt="Alarmlock Total Security" class="back-logo-large" />
-          <div class="back-services-line">
-            <span>Locks</span>
-            <span class="sq">&#9632;</span>
-            <span>Keys</span>
-            <span class="sq">&#9632;</span>
-            <span>Alarms</span>
-            <span class="sq">&#9632;</span>
-            <span>Remotes</span>
-            <span class="sq">&#9632;</span>
-            <span>CCTVs</span>
+          <div class="back-services-line" aria-label="Locks, Keys, Alarms, Remotes, CCTVs">
+            <span>Locks</span><span class="sq">&#9632;</span><span>Keys</span><span class="sq">&#9632;</span><span>Alarms</span><span class="sq">&#9632;</span><span>Remotes</span><span class="sq">&#9632;</span><span>CCTVs</span>
           </div>
         </div>
       </div>
