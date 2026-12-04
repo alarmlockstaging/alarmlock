@@ -192,7 +192,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 5.5mm 6mm 4.8mm;
+      padding: 4.5mm 5.2mm 3.8mm;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
     }
 
@@ -216,25 +216,23 @@
       background-color: var(--red-primary);
     }
 
-    /* FRONT CARD STYLING */
-    .front-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+    /* NEW FRONT SIDE: Mel Garcia Details + QR Code + www.alarmlock.co.nz/ */
+    .front-main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 3mm;
     }
 
     .front-logo {
-      height: 11.5mm;
+      height: 9.8mm;
       width: auto;
       object-fit: contain;
-    }
-
-    .front-identity {
-      margin-top: 1.5mm;
+      margin-bottom: 1.4mm;
     }
 
     .front-name {
-      font-size: 14.5pt;
+      font-size: 13pt;
       font-weight: 800;
       color: var(--gray-900);
       line-height: 1.1;
@@ -242,109 +240,32 @@
     }
 
     .front-title {
-      font-size: 8.2pt;
-      font-weight: 800;
-      color: var(--red-primary);
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      margin-top: 0.8mm;
-    }
-
-    .front-divider {
-      height: 0.35mm;
-      background-color: var(--gray-200);
-      margin: 2mm 0;
-    }
-
-    .front-details {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 1.1mm 3mm;
       font-size: 7.4pt;
-      line-height: 1.28;
-      color: var(--gray-900);
-    }
-
-    .detail-item strong {
-      color: var(--red-primary);
-      font-weight: 800;
-      margin-right: 1mm;
-    }
-
-    .detail-address {
-      grid-column: 1 / -1;
-      font-size: 7pt;
-      color: var(--gray-600);
-      margin-top: 0.4mm;
-    }
-
-    .detail-address strong {
-      color: var(--red-primary);
-      font-weight: 800;
-      margin-right: 1mm;
-    }
-
-    /* BACK CARD STYLING */
-    .back-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 4mm;
-      height: 100%;
-    }
-
-    .back-left {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .back-logo {
-      width: 31mm;
-      height: auto;
-      margin-bottom: 2.5mm;
-    }
-
-    .back-name {
-      font-size: 12.5pt;
-      font-weight: 800;
-      color: var(--gray-900);
-      line-height: 1.1;
-    }
-
-    .back-title {
-      font-size: 7.6pt;
       font-weight: 800;
       color: var(--red-primary);
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      margin-top: 0.6mm;
-      margin-bottom: 2.2mm;
+      margin-top: 0.5mm;
+      margin-bottom: 1.8mm;
     }
 
-    .back-scan-heading {
-      font-size: 7.2pt;
-      font-weight: 800;
+    .front-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85mm;
+      font-size: 7pt;
+      line-height: 1.25;
       color: var(--gray-900);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
-    .back-scan-sub {
-      font-size: 6.5pt;
-      color: var(--gray-600);
-      margin-top: 0.4mm;
-      margin-bottom: 1.5mm;
-    }
-
-    .back-url {
-      font-size: 6.4pt;
-      font-weight: 800;
+    .front-contact-list strong {
       color: var(--red-primary);
-      word-break: break-all;
+      font-weight: 800;
+      display: inline-block;
+      width: 4.2mm;
     }
 
-    .back-right {
+    .front-qr-col {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -353,32 +274,76 @@
 
     .qr-card-box {
       border: 0.5mm solid var(--red-primary);
-      border-radius: 2.5mm;
-      padding: 1.8mm 1.8mm 1.2mm;
+      border-radius: 2.2mm;
+      padding: 1.5mm 1.5mm 1mm;
       background-color: var(--white);
       text-align: center;
     }
 
     .qr-card-box img {
-      width: 28mm;
-      height: 28mm;
+      width: 24.5mm;
+      height: 24.5mm;
       display: block;
     }
 
     .qr-scan-tag {
       display: block;
-      font-size: 5.8pt;
+      font-size: 5.5pt;
       font-weight: 800;
       color: var(--red-primary);
       letter-spacing: 0.05em;
-      margin-top: 1mm;
+      margin-top: 0.8mm;
+    }
+
+    .front-address-bar {
+      border-top: 0.35mm solid var(--gray-200);
+      padding-top: 1.4mm;
+      font-size: 6.5pt;
+      color: var(--gray-600);
+    }
+
+    .front-address-bar strong {
+      color: var(--red-primary);
+      font-weight: 800;
+      margin-right: 1mm;
+    }
+
+    /* NEW BACK SIDE: Clean Alarmlock Logo + "Locks, Keys, CCTV, Alarms, Remotes" */
+    .back-brand-center {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2mm;
+    }
+
+    .back-logo-large {
+      width: 46mm;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .back-accent-rule {
+      width: 40mm;
+      height: 0.6mm;
+      background-color: var(--red-primary);
+      margin: 3.2mm 0 2.6mm;
+      border-radius: 999px;
+    }
+
+    .back-services-line {
+      font-size: 8.6pt;
+      font-weight: 800;
+      color: var(--gray-900);
+      letter-spacing: 0.01em;
     }
 
     @media (max-width: 768px) {
       .controls-grid { grid-template-columns: 1fr; }
     }
 
-    /* PRINT STYLES — Clean Cut-Ready Output */
     @media print {
       @page {
         size: A4 portrait;
@@ -411,7 +376,7 @@
     <div class="toolbar-top">
       <div>
         <h1>Mel Garcia — Printable &amp; Downloadable Calling Card (Front &amp; Back)</h1>
-        <p>Print directly to paper, cardstock, or white NFC sticker sheet — or download 300 DPI PNG files.</p>
+        <p>Front includes Mel Garcia's details &amp; QR code; Back features the Alarmlock logo with Locks, Keys, CCTV, Alarms, Remotes.</p>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-red" onclick="window.print()">
@@ -464,41 +429,37 @@
   <script>
     const FRONT_CARD_TEMPLATE = `
       <div class="calling-card" aria-label="Calling Card Front">
-        <div class="front-header">
-          <img src="images/alarmlock-logo.png" alt="Alarmlock Total Security" class="front-logo" />
+        <div class="front-main-grid">
+          <div>
+            <img src="images/alarmlock-logo.png" alt="Alarmlock Total Security" class="front-logo" />
+            <div class="front-name">Mel Garcia</div>
+            <div class="front-title">Director</div>
+            <div class="front-contact-list">
+              <div><strong>M:</strong> 021 946 115</div>
+              <div><strong>T:</strong> 09 299 6007</div>
+              <div><strong>E:</strong> info@alarmlock.co.nz</div>
+              <div><strong>W:</strong> www.alarmlock.co.nz/</div>
+            </div>
+          </div>
+          <div class="front-qr-col">
+            <div class="qr-card-box">
+              <img src="images/card-qr.svg" alt="QR Code for Mel Garcia Digital Calling Card" />
+              <span class="qr-scan-tag">SCAN THIS</span>
+            </div>
+          </div>
         </div>
-        <div class="front-identity">
-          <div class="front-name">Mel Garcia</div>
-          <div class="front-title">Director</div>
-        </div>
-        <div class="front-divider"></div>
-        <div class="front-details">
-          <div class="detail-item"><strong>M:</strong> 021 946 115</div>
-          <div class="detail-item"><strong>E:</strong> info@alarmlock.co.nz</div>
-          <div class="detail-item"><strong>T:</strong> 09 299 6007</div>
-          <div class="detail-item"><strong>W:</strong> www.alarmlock.co.nz</div>
-          <div class="detail-address"><strong>A:</strong> Unit 3, 19 Ormiston Road, East Tamaki, Auckland 2019</div>
+        <div class="front-address-bar">
+          <strong>A:</strong> Unit 3, 19 Ormiston Road, East Tamaki, Auckland 2019
         </div>
       </div>
     `;
 
     const BACK_CARD_TEMPLATE = `
       <div class="calling-card" aria-label="Calling Card Back">
-        <div class="back-layout">
-          <div class="back-left">
-            <img src="images/alarmlock-logo.png" alt="Alarmlock Total Security" class="back-logo" />
-            <div class="back-name">Mel Garcia</div>
-            <div class="back-title">Director</div>
-            <div class="back-scan-heading">Scan QR Code</div>
-            <div class="back-scan-sub">Save contact &amp; email directly</div>
-            <div class="back-url">www.alarmlock.co.nz/card.html</div>
-          </div>
-          <div class="back-right">
-            <div class="qr-card-box">
-              <img src="images/card-qr.svg" alt="QR Code for Mel Garcia Digital Calling Card" />
-              <span class="qr-scan-tag">SCAN THIS</span>
-            </div>
-          </div>
+        <div class="back-brand-center">
+          <img src="images/alarmlock-logo.png" alt="Alarmlock Total Security" class="back-logo-large" />
+          <div class="back-accent-rule"></div>
+          <div class="back-services-line">Locks, Keys, CCTV, Alarms, Remotes</div>
         </div>
       </div>
     `;
@@ -519,11 +480,11 @@
         grid.className = "cards-grid";
         grid.innerHTML = `
           <div class="card-unit">
-            <span class="side-label no-print">Front Side</span>
+            <span class="side-label no-print">Front Side (Mel Garcia + QR Code)</span>
             ${FRONT_CARD_TEMPLATE}
           </div>
           <div class="card-unit">
-            <span class="side-label no-print">Back Side (with QR Code)</span>
+            <span class="side-label no-print">Back Side (Logo + Services)</span>
             ${BACK_CARD_TEMPLATE}
           </div>
         `;
