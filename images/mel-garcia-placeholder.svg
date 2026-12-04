@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" fill="#FEF2F2"/>
+  <circle cx="120" cy="88" r="38" fill="#FECACA"/>
+  <path d="M52 212 C52 166 82 146 120 146 C158 146 188 166 188 212 Z" fill="#FECACA"/>
+  <text x="120" y="100" fill="#D91E2A" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle">MG</text>
+  <text x="120" y="185" fill="#991B1B" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Insert mel-garcia.jpg</text>
+</svg>
