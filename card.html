@@ -50,7 +50,7 @@
       background-color: var(--white);
       border-top: 8px solid var(--red-primary);
       border-bottom: 1px solid var(--gray-200);
-      padding: 20px 24px 14px;
+      padding: 20px 20px 15px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -59,17 +59,28 @@
     }
 
     .brand-logo-img {
-      max-width: 225px;
+      max-width: 240px;
       height: auto;
       display: block;
     }
 
     .services-tagline {
-      margin-top: 8px;
+      margin-top: 10px;
       font-size: 0.78rem;
       font-weight: 800;
-      color: var(--gray-800);
-      letter-spacing: 0.02em;
+      color: var(--gray-900);
+      letter-spacing: 0.01em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .services-tagline .sq {
+      color: var(--red-primary);
+      font-size: 0.72rem;
+      line-height: 1;
     }
 
     /* Portrait Photo Slot for Mel Garcia */
@@ -100,30 +111,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .photo-placeholder {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8px;
-      color: var(--red-primary);
-    }
-
-    .photo-placeholder .initials {
-      font-size: 1.85rem;
-      font-weight: 800;
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-
-    .photo-placeholder .hint {
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: var(--gray-600);
-      line-height: 1.2;
     }
 
     /* Identity Block */
@@ -267,15 +254,16 @@
 
     .card-footer {
       background-color: var(--gray-900);
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.9);
       text-align: center;
-      padding: 13px 18px;
-      font-size: 0.8rem;
+      padding: 14px 18px;
+      font-size: 0.86rem;
+      font-weight: 600;
     }
 
     .card-footer a {
       color: var(--white);
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: underline;
     }
   </style>
@@ -285,11 +273,21 @@
   <main class="card-shell">
     <div class="brand-header">
       <img src="images/alarmlock-logo.png" alt="Alarmlock Total Security" class="brand-logo-img" />
-      <div class="services-tagline">Locks, Keys, CCTV, Alarms, Remotes</div>
+      <div class="services-tagline">
+        <span>Locks</span>
+        <span class="sq">&#9632;</span>
+        <span>Keys</span>
+        <span class="sq">&#9632;</span>
+        <span>Alarms</span>
+        <span class="sq">&#9632;</span>
+        <span>Remotes</span>
+        <span class="sq">&#9632;</span>
+        <span>CCTVs</span>
+      </div>
     </div>
 
     <!-- Mel Garcia Portrait Slot:
-         Save Mel Garcia's photo as images/mel-garcia.jpg
+         Save Mel Garcia's photo in the images/ folder as images/mel-garcia.jpg
          (Or click/tap the circle below to preview a photo locally.) -->
     <div class="photo-section">
       <div class="photo-frame" id="photoFrame" title="Click to preview Mel Garcia's photo">
@@ -297,12 +295,8 @@
           id="melPhoto"
           src="images/mel-garcia.jpg"
           alt="Mel Garcia — Director"
-          onerror="this.style.display='none'; document.getElementById('photoPlaceholder').style.display='flex';"
+          onerror="this.onerror=null; this.src='images/mel-garcia-placeholder.svg';"
         />
-        <div class="photo-placeholder" id="photoPlaceholder">
-          <span class="initials">MG</span>
-          <span class="hint">Insert Photo<br>mel-garcia.jpg</span>
-        </div>
       </div>
       <input type="file" id="photoFileInput" accept="image/*" style="display:none;" />
     </div>
@@ -369,7 +363,7 @@
         </div>
       </a>
 
-      <a href="https://www.alarmlock.co.nz/" target="_blank" rel="noopener" class="contact-row">
+      <a href="https://www.alarmlock.co.nz" target="_blank" rel="noopener" class="contact-row">
         <div class="row-icon">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
@@ -378,7 +372,7 @@
         </div>
         <div class="row-text">
           <small>Website</small>
-          <strong>www.alarmlock.co.nz/</strong>
+          <strong>www.alarmlock.co.nz</strong>
         </div>
       </a>
 
@@ -396,7 +390,7 @@
     </div>
 
     <div class="card-footer">
-      Alarmlock Total Security &bull; <a href="index.html">Visit Website</a>
+      Visit Website: <a href="https://www.alarmlock.co.nz" target="_blank" rel="noopener">www.alarmlock.co.nz</a>
     </div>
   </main>
 
@@ -405,7 +399,7 @@
       firstName: "Mel",
       lastName: "Garcia",
       position: "Director",
-      company: "Alarmlock",
+      company: "Alarmlock Total Security",
       mobileIntl: "+6421946115",
       telIntl: "+6492996007",
       email: "info@alarmlock.co.nz",
@@ -414,14 +408,13 @@
       city: "Auckland",
       postalCode: "2019",
       country: "New Zealand",
-      website: "https://www.alarmlock.co.nz/"
+      website: "https://www.alarmlock.co.nz"
     };
 
     document.addEventListener("DOMContentLoaded", () => {
       const photoFrame = document.getElementById("photoFrame");
       const photoFileInput = document.getElementById("photoFileInput");
       const melPhoto = document.getElementById("melPhoto");
-      const photoPlaceholder = document.getElementById("photoPlaceholder");
 
       photoFrame.addEventListener("click", () => {
         photoFileInput.click();
@@ -433,8 +426,6 @@
         const reader = new FileReader();
         reader.onload = (ev) => {
           melPhoto.src = ev.target.result;
-          melPhoto.style.display = "block";
-          photoPlaceholder.style.display = "none";
         };
         reader.readAsDataURL(file);
       });

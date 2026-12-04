@@ -54,7 +54,7 @@
     }
 
     .toolbar-top h1 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
       color: var(--gray-900);
     }
@@ -130,6 +130,8 @@
       font-size: 0.9rem;
       font-family: inherit;
       background-color: var(--off-white);
+      font-weight: 600;
+      color: var(--gray-900);
     }
 
     /* Printable Sheet Container */
@@ -152,18 +154,34 @@
       letter-spacing: 0.06em;
     }
 
-    .cards-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14mm;
+    .page-section-title {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--red-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 8px 0 14px;
     }
 
-    .cards-grid.a4-multi {
+    .duplex-divider {
+      border: none;
+      border-top: 2px dashed var(--gray-200);
+      margin: 26px 0;
+    }
+
+    .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, var(--card-w));
       justify-content: center;
       gap: 6mm 10mm;
+    }
+
+    .cards-grid.single-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12mm;
     }
 
     .card-unit {
@@ -173,12 +191,12 @@
     }
 
     .side-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--gray-600);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     /* Physical Calling Card Box (Exact mm dimensions + Dashed Cut Line) */
@@ -192,7 +210,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 4.5mm 5.2mm 3.8mm;
+      padding: 4.4mm 5.2mm 3.6mm;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
     }
 
@@ -216,7 +234,7 @@
       background-color: var(--red-primary);
     }
 
-    /* NEW FRONT SIDE: Mel Garcia Details + QR Code + www.alarmlock.co.nz/ */
+    /* FRONT SIDE: Mel Garcia Details + QR Code + www.alarmlock.co.nz */
     .front-main-grid {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
@@ -228,7 +246,7 @@
       height: 9.8mm;
       width: auto;
       object-fit: contain;
-      margin-bottom: 1.4mm;
+      margin-bottom: 1.2mm;
     }
 
     .front-name {
@@ -308,7 +326,7 @@
       margin-right: 1mm;
     }
 
-    /* NEW BACK SIDE: Clean Alarmlock Logo + "Locks, Keys, CCTV, Alarms, Remotes" */
+    /* BACK SIDE: Alarmlock Logo + "Locks  ■ Keys ■ Alarms ■ Remotes ■ CCTVs" */
     .back-brand-center {
       height: 100%;
       display: flex;
@@ -320,24 +338,28 @@
     }
 
     .back-logo-large {
-      width: 46mm;
+      width: 48mm;
       height: auto;
       object-fit: contain;
     }
 
-    .back-accent-rule {
-      width: 40mm;
-      height: 0.6mm;
-      background-color: var(--red-primary);
-      margin: 3.2mm 0 2.6mm;
-      border-radius: 999px;
-    }
-
     .back-services-line {
-      font-size: 8.6pt;
+      margin-top: 3.4mm;
+      font-size: 8.1pt;
       font-weight: 800;
       color: var(--gray-900);
       letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.6mm;
+      white-space: nowrap;
+    }
+
+    .back-services-line .sq {
+      color: var(--red-primary);
+      font-size: 7.5pt;
+      line-height: 1;
     }
 
     @media (max-width: 768px) {
@@ -347,7 +369,7 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 12mm;
+        margin: 10mm;
       }
       body {
         background: var(--white) !important;
@@ -366,6 +388,10 @@
         border: 0.25mm dashed #94A3B8 !important;
         page-break-inside: avoid;
       }
+      .duplex-page-break {
+        page-break-before: always;
+        break-before: page;
+      }
     }
   </style>
 </head>
@@ -376,7 +402,7 @@
     <div class="toolbar-top">
       <div>
         <h1>Mel Garcia — Printable &amp; Downloadable Calling Card (Front &amp; Back)</h1>
-        <p>Front includes Mel Garcia's details &amp; QR code; Back features the Alarmlock logo with Locks, Keys, CCTV, Alarms, Remotes.</p>
+        <p>Choose how many front &amp; back copies to print, or download the 300 DPI PNG files directly.</p>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-red" onclick="window.print()">
@@ -398,24 +424,31 @@
 
     <div class="controls-grid">
       <div class="ctrl-group">
+        <label for="cardCountSelect">Number of Cards (Front &amp; Back)</label>
+        <select id="cardCountSelect" class="ctrl-input">
+          <option value="1">1 Set (1 Front + 1 Back)</option>
+          <option value="2">2 Sets (2 Fronts + 2 Backs)</option>
+          <option value="4" selected>4 Sets (4 Fronts + 4 Backs)</option>
+          <option value="6">6 Sets (6 Fronts + 6 Backs)</option>
+          <option value="8">8 Sets (8 Fronts + 8 Backs — Full A4)</option>
+          <option value="10">10 Sets (10 Fronts + 10 Backs)</option>
+        </select>
+      </div>
+
+      <div class="ctrl-group">
+        <label for="layoutSelect">Print Arrangement</label>
+        <select id="layoutSelect" class="ctrl-input">
+          <option value="pairs">Side-by-Side Pairs (Front + Back Together)</option>
+          <option value="duplex">Two-Sided / Duplex Pages (Page 1: Fronts, Page 2: Backs)</option>
+        </select>
+      </div>
+
+      <div class="ctrl-group">
         <label for="cardSizeSelect">Card Dimensions</label>
         <select id="cardSizeSelect" class="ctrl-input">
           <option value="85.6mm|54mm">CR80 / NFC Card Size (85.6 mm &times; 54 mm)</option>
           <option value="90mm|55mm">NZ Standard Business Card (90 mm &times; 55 mm)</option>
         </select>
-      </div>
-
-      <div class="ctrl-group">
-        <label for="layoutSelect">Print Sheet Layout</label>
-        <select id="layoutSelect" class="ctrl-input">
-          <option value="single">Single Front &amp; Back (1 Front + 1 Back)</option>
-          <option value="a4">A4 Batch Print Sheet (4 Fronts + 4 Backs)</option>
-        </select>
-      </div>
-
-      <div class="ctrl-group">
-        <label for="qrUrlDisplay">QR Code Target URL</label>
-        <input type="text" id="qrUrlDisplay" class="ctrl-input" value="https://www.alarmlock.co.nz/card.html" readonly />
       </div>
     </div>
   </div>
@@ -423,7 +456,7 @@
   <!-- Printable Card Sheet -->
   <div class="sheet-wrapper">
     <div class="sheet-caption no-print">Dashed lines show exact trim / cut edges</div>
-    <div class="cards-grid" id="cardsGrid"></div>
+    <div id="sheetContent"></div>
   </div>
 
   <script>
@@ -438,7 +471,7 @@
               <div><strong>M:</strong> 021 946 115</div>
               <div><strong>T:</strong> 09 299 6007</div>
               <div><strong>E:</strong> info@alarmlock.co.nz</div>
-              <div><strong>W:</strong> www.alarmlock.co.nz/</div>
+              <div><strong>W:</strong> www.alarmlock.co.nz</div>
             </div>
           </div>
           <div class="front-qr-col">
@@ -458,49 +491,66 @@
       <div class="calling-card" aria-label="Calling Card Back">
         <div class="back-brand-center">
           <img src="images/alarmlock-logo.png" alt="Alarmlock Total Security" class="back-logo-large" />
-          <div class="back-accent-rule"></div>
-          <div class="back-services-line">Locks, Keys, CCTV, Alarms, Remotes</div>
+          <div class="back-services-line">
+            <span>Locks</span>
+            <span class="sq">&#9632;</span>
+            <span>Keys</span>
+            <span class="sq">&#9632;</span>
+            <span>Alarms</span>
+            <span class="sq">&#9632;</span>
+            <span>Remotes</span>
+            <span class="sq">&#9632;</span>
+            <span>CCTVs</span>
+          </div>
         </div>
       </div>
     `;
 
     function renderCards() {
-      const grid = document.getElementById("cardsGrid");
-      const layout = document.getElementById("layoutSelect").value;
+      const container = document.getElementById("sheetContent");
+      const count = parseInt(document.getElementById("cardCountSelect").value, 10) || 4;
+      const mode = document.getElementById("layoutSelect").value;
 
-      if (layout === "a4") {
-        grid.className = "cards-grid a4-multi";
-        let html = "";
-        for (let i = 0; i < 4; i++) {
-          html += `<div class="card-unit"><span class="side-label no-print">Front #${i + 1}</span>${FRONT_CARD_TEMPLATE}</div>`;
-          html += `<div class="card-unit"><span class="side-label no-print">Back #${i + 1}</span>${BACK_CARD_TEMPLATE}</div>`;
+      if (mode === "duplex") {
+        let frontsHtml = "";
+        let backsHtml = "";
+        for (let i = 0; i < count; i++) {
+          frontsHtml += `<div class="card-unit"><span class="side-label no-print">Front #${i + 1}</span>${FRONT_CARD_TEMPLATE}</div>`;
+          backsHtml += `<div class="card-unit"><span class="side-label no-print">Back #${i + 1}</span>${BACK_CARD_TEMPLATE}</div>`;
         }
-        grid.innerHTML = html;
-      } else {
-        grid.className = "cards-grid";
-        grid.innerHTML = `
-          <div class="card-unit">
-            <span class="side-label no-print">Front Side (Mel Garcia + QR Code)</span>
-            ${FRONT_CARD_TEMPLATE}
+        container.innerHTML = `
+          <div>
+            <div class="page-section-title no-print">Page 1 — Front Sides (${count} Cards)</div>
+            <div class="cards-grid">${frontsHtml}</div>
           </div>
-          <div class="card-unit">
-            <span class="side-label no-print">Back Side (Logo + Services)</span>
-            ${BACK_CARD_TEMPLATE}
+          <hr class="duplex-divider no-print" />
+          <div class="duplex-page-break">
+            <div class="page-section-title no-print">Page 2 — Back Sides (${count} Cards)</div>
+            <div class="cards-grid">${backsHtml}</div>
           </div>
         `;
+      } else {
+        const gridClass = count === 1 ? "cards-grid single-row" : "cards-grid";
+        let pairsHtml = "";
+        for (let i = 0; i < count; i++) {
+          const suffix = count > 1 ? ` #${i + 1}` : "";
+          pairsHtml += `<div class="card-unit"><span class="side-label no-print">Front${suffix}</span>${FRONT_CARD_TEMPLATE}</div>`;
+          pairsHtml += `<div class="card-unit"><span class="side-label no-print">Back${suffix}</span>${BACK_CARD_TEMPLATE}</div>`;
+        }
+        container.innerHTML = `<div class="${gridClass}">${pairsHtml}</div>`;
       }
     }
 
     document.addEventListener("DOMContentLoaded", () => {
       renderCards();
 
+      document.getElementById("cardCountSelect").addEventListener("change", renderCards);
+      document.getElementById("layoutSelect").addEventListener("change", renderCards);
       document.getElementById("cardSizeSelect").addEventListener("change", (e) => {
         const [w, h] = e.target.value.split("|");
         document.documentElement.style.setProperty("--card-w", w);
         document.documentElement.style.setProperty("--card-h", h);
       });
-
-      document.getElementById("layoutSelect").addEventListener("change", renderCards);
     });
   </script>
 </body>
