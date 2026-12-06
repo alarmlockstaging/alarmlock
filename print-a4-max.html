@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Max-A4 Print Sheet (10 Cards per A4 — 8.6 cm × 5.4 cm) | AlarmLock NZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #D91E2A;
+      --red-dark: #A6141E;
+      --dark: #0F172A;
+      --slate: #1E293B;
+      --gray: #475569;
+      --card-w: 86mm;
+      --card-h: 54mm;
+      --grid-gap: 0mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E2E8F0;
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    .toolbar {
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 16px 24px;
+      border-bottom: 4px solid var(--red);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+    }
+
+    .toolbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .toolbar-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .toolbar-title p {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      margin-top: 3px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-red {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .btn-red:hover { background: var(--red-dark); }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--dark);
+      border-color: #CBD5E1;
+    }
+
+    .controls-bar {
+      max-width: 1140px;
+      margin: 18px auto 0;
+      padding: 14px 20px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .control-group label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray);
+    }
+
+    .ctrl-input {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark);
+      background: #F8FAFC;
+    }
+
+    .download-strip {
+      max-width: 1140px;
+      margin: 14px auto 0;
+      padding: 12px 18px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .download-strip-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .download-strip span {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--slate);
+    }
+
+    .dl-pill {
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: #FEF2F2;
+      color: var(--red-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid #FECACA;
+    }
+
+    .dl-pill:hover {
+      background: var(--red);
+      color: #FFFFFF;
+      border-color: var(--red);
+    }
+
+    .sheet-stats {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gray);
+    }
+
+    .sheets-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      margin: 22px auto 48px;
+    }
+
+    /* Exact A4 Portrait Canvas Preview (210mm x 297mm) */
+    .a4-sheet {
+      width: 210mm;
+      height: 297mm;
+      background: #FFFFFF;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .a4-badge {
+      position: absolute;
+      top: 4mm;
+      left: 19mm;
+      right: 19mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* 2 Columns x 5 Rows = 10 Cards per A4 Sheet (172mm x 270mm) */
+    .a4-max-grid {
+      display: grid;
+      grid-template-columns: repeat(2, var(--card-w));
+      grid-template-rows: repeat(5, var(--card-h));
+      gap: var(--grid-gap);
+      justify-content: center;
+      align-content: center;
+    }
+
+    .max-card-cell {
+      width: var(--card-w);
+      height: var(--card-h);
+      position: relative;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 0.25mm dashed #94A3B8;
+    }
+
+    .max-card-cell img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheets-wrapper {
+        margin: 0 !important;
+        gap: 0 !important;
+        display: block;
+      }
+      .a4-sheet {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div class="toolbar-title">
+        <h1>Max-A4 Full-Sheet Print Station (10 Cards per A4 Page &bull; 8.6 cm &times; 5.4 cm)</h1>
+        <p>2 Columns &times; 5 Rows = 10 Cards (172 mm &times; 270 mm) &bull; Zero-Waste A4 Layout</p>
+      </div>
+      <div class="toolbar-actions">
+        <a href="flyers-card.html" class="btn btn-white">&larr; 6 Flyer Designs</a>
+        <a href="print-card.html" class="btn btn-white">Director Calling Card</a>
+        <button type="button" class="btn btn-red" onclick="window.print()">Print Full A4 / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-bar no-print">
+    <div class="control-group">
+      <label for="sheetPresetSelect">Full-A4 Sheet Content (10 Cards / Sheet)</label>
+      <select id="sheetPresetSelect" class="ctrl-input">
+        <option value="flyers-mix-10" selected>All 6 Flyer Designs — Max A4 Mix (10 Cards on 1 A4 Sheet)</option>
+        <option value="flyers-all-30">All 6 Flyer Designs &times; 5 Each (30 Cards across 3 Full A4 Sheets)</option>
+        <option value="flyer-1">Flyer Design 1 Only — 25+ Years Trusted Security (10 Cards / 1 A4)</option>
+        <option value="flyer-2">Flyer Design 2 Only — Smart &amp; Digital Door Locks (10 Cards / 1 A4)</option>
+        <option value="flyer-3">Flyer Design 3 Only — Fast Mobile Locksmith (10 Cards / 1 A4)</option>
+        <option value="flyer-4">Flyer Design 4 Only — Car Keys, Remotes &amp; Gates (10 Cards / 1 A4)</option>
+        <option value="flyer-5">Flyer Design 5 Only — New Home Security Checklist (10 Cards / 1 A4)</option>
+        <option value="flyer-6">Flyer Design 6 Only — Complete 5-Pillar Security (10 Cards / 1 A4)</option>
+        <option value="card-front-10">Mel Garcia Calling Card — Front Only (10 Cards / 1 A4)</option>
+        <option value="card-back-10">Mel Garcia Calling Card — Back Only (10 Cards / 1 A4)</option>
+        <option value="card-duplex-20">Mel Garcia Calling Card — Duplex Pair (10 Fronts Page 1 + 10 Backs Page 2)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="gapSelect">Cut-Line Spacing</label>
+      <select id="gapSelect" class="ctrl-input">
+        <option value="0mm" selected>Zero-Gap Shared Trim Lines (172 mm &times; 270 mm — Single-Slice Cuts)</option>
+        <option value="2mm">2 mm Gutter Between Cards (174 mm &times; 278 mm — Still 10 per A4)</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="download-strip no-print">
+    <div class="download-strip-left">
+      <span>Ready-to-Print 300 DPI Full-A4 PNGs:</span>
+      <a href="images/a4-max-flyers-10up.png" download="AlarmLock_A4_Max_10up_Flyers.png" class="dl-pill">Download 10-Up Flyers A4 PNG</a>
+      <a href="images/a4-max-calling-cards-10up.png" download="AlarmLock_A4_Max_10up_Calling_Cards.png" class="dl-pill">Download 10-Up Calling Cards A4 PNG</a>
+    </div>
+    <div class="sheet-stats">Tip: Set printer scale to <strong>100% / Actual Size</strong></div>
+  </div>
+
+  <main id="sheetsWrapper" class="sheets-wrapper"></main>
+
+  <script>
+    const FLYER_FILES = [
+      { img: "images/flyer-1.png", alt: "Flyer 1 — 25+ Years Trusted Security" },
+      { img: "images/flyer-2.png", alt: "Flyer 2 — Smart & Digital Door Locks" },
+      { img: "images/flyer-3.png", alt: "Flyer 3 — Fast Mobile Locksmith" },
+      { img: "images/flyer-4.png", alt: "Flyer 4 — Car Keys, Remotes & Gates" },
+      { img: "images/flyer-5.png", alt: "Flyer 5 — New Home Security Checklist" },
+      { img: "images/flyer-6.png", alt: "Flyer 6 — Complete 5-Pillar Security" }
+    ];
+
+    function renderA4Sheet(items, sheetLabel) {
+      const cells = items.map(item => `
+        <div class="max-card-cell">
+          <img src="${item.img}" alt="${item.alt}" />
+        </div>
+      `).join("");
+
+      return `
+        <section class="a4-sheet">
+          <div class="a4-badge no-print">
+            <span>${sheetLabel}</span>
+            <span>10 Cards (2 &times; 5) &bull; 8.6 cm &times; 5.4 cm Each</span>
+          </div>
+          <div class="a4-max-grid">
+            ${cells}
+          </div>
+        </section>
+      `;
+    }
+
+    function updateSheets() {
+      const preset = document.getElementById("sheetPresetSelect").value;
+      const wrapper = document.getElementById("sheetsWrapper");
+
+      if (preset === "flyers-mix-10") {
+        const mix = [
+          FLYER_FILES[0], FLYER_FILES[1],
+          FLYER_FILES[2], FLYER_FILES[3],
+          FLYER_FILES[4], FLYER_FILES[5],
+          FLYER_FILES[0], FLYER_FILES[1],
+          FLYER_FILES[2], FLYER_FILES[5]
+        ];
+        wrapper.innerHTML = renderA4Sheet(mix, "Page 1 of 1 — All 6 Flyer Designs (10-Card Full A4 Mix)");
+      } else if (preset === "flyers-all-30") {
+        // 5 copies of each of the 6 designs = 30 cards across 3 full 10-card A4 sheets
+        const all30 = [];
+        FLYER_FILES.forEach(f => {
+          for (let i = 0; i < 5; i++) all30.push(f);
+        });
+        const s1 = renderA4Sheet(all30.slice(0, 10), "Page 1 of 3 — Designs 1 & 2 (10 Cards)");
+        const s2 = renderA4Sheet(all30.slice(10, 20), "Page 2 of 3 — Designs 3 & 4 (10 Cards)");
+        const s3 = renderA4Sheet(all30.slice(20, 30), "Page 3 of 3 — Designs 5 & 6 (10 Cards)");
+        wrapper.innerHTML = s1 + s2 + s3;
+      } else if (preset.startsWith("flyer-")) {
+        const idx = parseInt(preset.split("-")[1], 10) - 1;
+        const chosen = FLYER_FILES[idx] || FLYER_FILES[0];
+        wrapper.innerHTML = renderA4Sheet(Array(10).fill(chosen), `Page 1 of 1 — ${chosen.alt} (10 Copies)`);
+      } else if (preset === "card-front-10") {
+        const front = { img: "images/calling-card-front.png", alt: "Mel Garcia Calling Card Front" };
+        wrapper.innerHTML = renderA4Sheet(Array(10).fill(front), "Page 1 of 1 — Mel Garcia Calling Card Fronts (10 Copies)");
+      } else if (preset === "card-back-10") {
+        const back = { img: "images/calling-card-back.png", alt: "Mel Garcia Calling Card Back" };
+        wrapper.innerHTML = renderA4Sheet(Array(10).fill(back), "Page 1 of 1 — Mel Garcia Calling Card Backs (10 Copies)");
+      } else if (preset === "card-duplex-20") {
+        const front = { img: "images/calling-card-front.png", alt: "Mel Garcia Calling Card Front" };
+        const back = { img: "images/calling-card-back.png", alt: "Mel Garcia Calling Card Back" };
+        const p1 = renderA4Sheet(Array(10).fill(front), "Page 1 of 2 — Calling Card Fronts (10 Copies)");
+        const p2 = renderA4Sheet(Array(10).fill(back), "Page 2 of 2 — Calling Card Backs (10 Copies)");
+        wrapper.innerHTML = p1 + p2;
+      }
+    }
+
+    updateSheets();
+    document.getElementById("sheetPresetSelect").addEventListener("change", updateSheets);
+    document.getElementById("gapSelect").addEventListener("change", (e) => {
+      document.documentElement.style.setProperty("--grid-gap", e.target.value);
+    });
+  </script>
+</body>
+</html>

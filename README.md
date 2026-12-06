@@ -16,3 +16,7 @@
 - `flyers-card.html` — **6 Calling-Card-Sized Promotional Flyers (8.6 cm × 5.4 cm / 86 mm × 54 mm)**:
   - Six distinct 300 DPI designs (`images/flyer-1.png` through `images/flyer-6.png`) covering Trusted Locksmiths, Smart Door Locks, Fast Mobile Dispatch, Car Keys & Gate Remotes, New Home Security Checklist, and Complete 5-Pillar Security.
   - Every flyer features a verified QR code (`images/website-qr.svg` / `images/website-qr.png`) pointing to `https://www.alarmlock.co.nz`.
+
+- `print-a4-max.html` — **Max-A4 Full-Sheet Print Station (10 Cards per A4 Page — 2 × 5 Grid)**:
+  - Packs 10 exact **8.6 cm × 5.4 cm** (`86 mm × 54 mm`) cards onto a single `210 mm × 297 mm` A4 Portrait page (`172 mm × 270 mm` print area) with zero-gap shared trim lines or 2 mm gutter spacing.
+  - Includes pre-imposed 300 DPI Full-A4 PNG sheets (`images/a4-max-flyers-10up.png` and `images/a4-max-calling-cards-10up.png`) ready for direct printing.
