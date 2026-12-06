@@ -12,3 +12,7 @@
   - **Back Side:** Alarmlock logo with **`Locks ■ Keys ■ Alarms ■ Remotes ■ CCTVs`**
 - `images/` — All images stored in the `images/` folder (`alarmlock-logo.png`, `alarmlock-logo-white.png`, `Alarmlock.jpg`, `calling-card-front.png`, `calling-card-back.png`, `card-qr.svg`, `card-qr.png`, `mel-garcia-placeholder.svg`, and website SVGs)
 - `index.html`, `products.html`, `about.html`, `contact.html`, `style.css`, `products-data.js`, `script.js` — Main Alarmlock website & storefront
+
+- `flyers-card.html` — **6 Calling-Card-Sized Promotional Flyers (8.6 cm × 5.4 cm / 86 mm × 54 mm)**:
+  - Six distinct 300 DPI designs (`images/flyer-1.png` through `images/flyer-6.png`) covering Trusted Locksmiths, Smart Door Locks, Fast Mobile Dispatch, Car Keys & Gate Remotes, New Home Security Checklist, and Complete 5-Pillar Security.
+  - Every flyer features a verified QR code (`images/website-qr.svg` / `images/website-qr.png`) pointing to `https://www.alarmlock.co.nz`.

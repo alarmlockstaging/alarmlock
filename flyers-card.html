@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calling-Card Promotional Flyers (6 Designs — 8.6 cm × 5.4 cm) | AlarmLock NZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #D91E2A;
+      --red-dark: #A6141E;
+      --dark: #0F172A;
+      --slate: #1E293B;
+      --gray: #475569;
+      --border: #E2E8F0;
+      --card-w: 86mm;
+      --card-h: 54mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E2E8F0;
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    .toolbar {
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 16px 24px;
+      border-bottom: 4px solid var(--red);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+    }
+
+    .toolbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .toolbar-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .toolbar-title p {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      margin-top: 3px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-red {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .btn-red:hover { background: var(--red-dark); }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--dark);
+      border-color: #CBD5E1;
+    }
+
+    .controls-bar {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 14px 20px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .control-group label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray);
+    }
+
+    .ctrl-input {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark);
+      background: #F8FAFC;
+    }
+
+    .download-strip {
+      max-width: 1120px;
+      margin: 14px auto 0;
+      padding: 12px 18px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .download-strip span {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--slate);
+      margin-right: 4px;
+    }
+
+    .dl-pill {
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      color: var(--dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid #CBD5E1;
+    }
+
+    .dl-pill:hover {
+      background: #FEF2F2;
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .print-sheet {
+      max-width: 1120px;
+      margin: 22px auto 48px;
+      background: #FFFFFF;
+      padding: 12mm;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    .sheet-header {
+      text-align: center;
+      margin-bottom: 8mm;
+      padding-bottom: 4mm;
+      border-bottom: 1px dashed #CBD5E1;
+    }
+
+    .sheet-header h2 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--slate);
+    }
+
+    .sheet-header p {
+      font-size: 0.78rem;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, var(--card-w));
+      justify-content: center;
+      gap: 6mm 8mm;
+    }
+
+    .card-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2mm;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-caption {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .flyer-frame {
+      width: var(--card-w);
+      height: var(--card-h);
+      position: relative;
+      border: 0.3mm dashed #94A3B8;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .flyer-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .page-break {
+      height: 10mm;
+      border-bottom: 1px dashed #CBD5E1;
+      margin-bottom: 10mm;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-sheet {
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        padding: 6mm;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .cards-grid {
+        gap: 4mm 6mm;
+      }
+      .page-break {
+        height: 0;
+        border: none;
+        margin: 0;
+        break-after: page;
+        page-break-after: always;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div class="toolbar-title">
+        <h1>AlarmLock — 6 Calling-Card Promotional Flyers (8.6 cm &times; 5.4 cm)</h1>
+        <p>QR Code on all 6 designs scans directly to <strong>https://www.alarmlock.co.nz</strong> &bull; 300 DPI Print-Ready</p>
+      </div>
+      <div class="toolbar-actions">
+        <a href="print-card.html" class="btn btn-white">&larr; Director Calling Card</a>
+        <a href="index.html" class="btn btn-white">Website Home</a>
+        <button type="button" class="btn btn-red" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-bar no-print">
+    <div class="control-group">
+      <label for="printModeSelect">Print / Layout Selection</label>
+      <select id="printModeSelect" class="ctrl-input">
+        <option value="all6" selected>All 6 Designs (1 of Each — 6 Cards on 1 A4 Page)</option>
+        <option value="all12">All 6 Designs &times; 2 Sets (12 Cards — 2 A4 Pages)</option>
+        <option value="single-1">Design 1 Only — 25+ Years Trusted Security (8 Cards)</option>
+        <option value="single-2">Design 2 Only — Smart &amp; Digital Door Locks (8 Cards)</option>
+        <option value="single-3">Design 3 Only — Fast Mobile Locksmith Dispatch (8 Cards)</option>
+        <option value="single-4">Design 4 Only — Car Keys, Remotes &amp; Gates (8 Cards)</option>
+        <option value="single-5">Design 5 Only — New Home Security Checklist (8 Cards)</option>
+        <option value="single-6">Design 6 Only — Complete 5-Pillar Security (8 Cards)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="cardSizeSelect">Card Dimensions</label>
+      <select id="cardSizeSelect" class="ctrl-input">
+        <option value="86mm|54mm" selected>8.6 cm &times; 5.4 cm (86 mm &times; 54 mm)</option>
+        <option value="85.6mm|54mm">CR80 Standard (85.6 mm &times; 54 mm)</option>
+        <option value="90mm|55mm">NZ Standard Business Card (90 mm &times; 55 mm)</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="download-strip no-print">
+    <span>300 DPI PNGs:</span>
+    <a href="images/flyer-1.png" download="AlarmLock_Flyer_1_Trusted_Security.png" class="dl-pill">Download Design 1</a>
+    <a href="images/flyer-2.png" download="AlarmLock_Flyer_2_Smart_Locks.png" class="dl-pill">Download Design 2</a>
+    <a href="images/flyer-3.png" download="AlarmLock_Flyer_3_Mobile_Locksmith.png" class="dl-pill">Download Design 3</a>
+    <a href="images/flyer-4.png" download="AlarmLock_Flyer_4_Auto_Remotes.png" class="dl-pill">Download Design 4</a>
+    <a href="images/flyer-5.png" download="AlarmLock_Flyer_5_New_Home_Checklist.png" class="dl-pill">Download Design 5</a>
+    <a href="images/flyer-6.png" download="AlarmLock_Flyer_6_Total_Security.png" class="dl-pill">Download Design 6</a>
+  </div>
+
+  <main class="print-sheet">
+    <div class="sheet-header no-print">
+      <h2>Print Preview — Exact 8.6 cm &times; 5.4 cm Calling Card Size (Set Printer Scale to 100%)</h2>
+      <p>Cut along dashed border lines &bull; Every QR code links to https://www.alarmlock.co.nz</p>
+    </div>
+    <div id="cardsContainer"></div>
+  </main>
+
+  <script>
+    const DESIGNS = [
+      { id: 1, title: "Design 1 — 25+ Years Trusted Security", img: "images/flyer-1.png" },
+      { id: 2, title: "Design 2 — Smart & Digital Door Locks", img: "images/flyer-2.png" },
+      { id: 3, title: "Design 3 — Fast Mobile Locksmith", img: "images/flyer-3.png" },
+      { id: 4, title: "Design 4 — Car Keys, Remotes & Gates", img: "images/flyer-4.png" },
+      { id: 5, title: "Design 5 — New Home Security Checklist", img: "images/flyer-5.png" },
+      { id: 6, title: "Design 6 — Complete 5-Pillar Security", img: "images/flyer-6.png" }
+    ];
+
+    function buildCardHtml(design, labelOverride) {
+      return `
+        <div class="card-unit">
+          <span class="card-caption no-print">${labelOverride || design.title}</span>
+          <div class="flyer-frame">
+            <img src="${design.img}" alt="${design.title}" />
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFlyers() {
+      const mode = document.getElementById("printModeSelect").value;
+      const container = document.getElementById("cardsContainer");
+
+      if (mode === "all6") {
+        container.innerHTML = `<div class="cards-grid">${DESIGNS.map(d => buildCardHtml(d)).join("")}</div>`;
+      } else if (mode === "all12") {
+        const page1 = `<div class="cards-grid">${DESIGNS.map(d => buildCardHtml(d, d.title + " (Set A)")).join("")}</div>`;
+        const page2 = `<div class="cards-grid">${DESIGNS.map(d => buildCardHtml(d, d.title + " (Set B)")).join("")}</div>`;
+        container.innerHTML = `${page1}<div class="page-break"></div>${page2}`;
+      } else if (mode.startsWith("single-")) {
+        const id = parseInt(mode.split("-")[1], 10);
+        const chosen = DESIGNS.find(d => d.id === id) || DESIGNS[0];
+        let items = "";
+        for (let i = 1; i <= 8; i++) {
+          items += buildCardHtml(chosen, `${chosen.title} — Copy #${i}`);
+        }
+        container.innerHTML = `<div class="cards-grid">${items}</div>`;
+      }
+    }
+
+    renderFlyers();
+    document.getElementById("printModeSelect").addEventListener("change", renderFlyers);
+    document.getElementById("cardSizeSelect").addEventListener("change", (e) => {
+      const [w, h] = e.target.value.split("|");
+      document.documentElement.style.setProperty("--card-w", w);
+      document.documentElement.style.setProperty("--card-h", h);
+    });
+  </script>
+</body>
+</html>
