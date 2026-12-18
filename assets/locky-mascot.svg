@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Locky Security Assistant">
+  <defs>
+    <linearGradient id="lkBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E11D2E"/>
+      <stop offset="100%" stop-color="#A6141E"/>
+    </linearGradient>
+    <linearGradient id="lkNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="#FEF2F2" stroke="#D91E2A" stroke-width="3"/>
+  <!-- Shackle -->
+  <path d="M38 52 V36 A22 22 0 0 1 82 36 V52" fill="none" stroke="url(#lkNavy)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M40 50 V36 A20 20 0 0 1 80 36 V50" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <!-- Antenna / Badge spark -->
+  <circle cx="88" cy="24" r="6" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+  <!-- Body -->
+  <rect x="24" y="48" width="72" height="52" rx="16" fill="url(#lkBody)" stroke="#0F172A" stroke-width="3"/>
+  <!-- Visor Screen -->
+  <rect x="33" y="57" width="54" height="28" rx="10" fill="url(#lkNavy)"/>
+  <!-- Friendly Eyes -->
+  <circle cx="48" cy="70" r="5" fill="#FFFFFF"/>
+  <circle cx="49" cy="69" r="2.2" fill="#0F172A"/>
+  <circle cx="72" cy="70" r="5" fill="#FFFFFF"/>
+  <circle cx="73" cy="69" r="2.2" fill="#0F172A"/>
+  <!-- Smile -->
+  <path d="M51 77 Q60 84 69 77" fill="none" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Keyhole emblem -->
+  <circle cx="60" cy="92" r="3" fill="#FFFFFF"/>
+  <rect x="58.6" y="93" width="2.8" height="4.5" rx="1" fill="#FFFFFF"/>
+</svg>
