@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battery Service Stickers (A4 Printable) | AlarmLock Total Security</title>
+  <style>
+    :root { --red:#D91E2A; --navy:#0B1426; --border:#CBD5E1; --off:#F8FAFC; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#E2E8F0; color:#0F172A; padding:18px; }
+    .controls { max-width:210mm; margin:0 auto 14px; background:var(--navy); color:#FFF; padding:16px; border-radius:12px; }
+    .controls-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+    .controls-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:10px; }
+    .controls label { display:block; font-size:0.74rem; color:#FCA5A5; font-weight:700; margin-bottom:3px; text-transform:uppercase; }
+    .controls input, .controls select { width:100%; padding:7px 9px; border-radius:6px; border:1px solid #475569; font-size:0.86rem; background:#FFF; color:#0F172A; }
+    .btn { background:var(--red); color:#FFF; border:none; padding:9px 16px; border-radius:7px; font-weight:800; cursor:pointer; text-decoration:none; font-size:0.86rem; }
+    .btn.alt { background:#334155; }
+    .sheet { width:210mm; min-height:297mm; margin:0 auto; background:#FFF; padding:8mm; box-shadow:0 12px 32px rgba(0,0,0,0.18); }
+    .sticker-grid { display:grid; gap:3mm; }
+    .cols-3 { grid-template-columns:repeat(3, 1fr); }
+    .cols-2 { grid-template-columns:repeat(2, 1fr); }
+    .sticker { border:1.5px dashed #94A3B8; border-radius:5px; overflow:hidden; background:#FFF; page-break-inside:avoid; display:flex; flex-direction:column; }
+    .s-head { background:var(--navy); color:#FFF; padding:2.5mm 3mm; display:flex; justify-content:space-between; align-items:center; border-bottom:2.5px solid var(--red); }
+    .s-brand { font-weight:900; font-size:9.5pt; letter-spacing:-0.02em; }
+    .s-brand span { color:#FCA5A5; }
+    .s-tag { background:var(--red); font-size:6.5pt; font-weight:800; padding:1.5px 5px; border-radius:3px; text-transform:uppercase; }
+    .s-body { padding:2.6mm 3mm; font-size:7.6pt; line-height:1.42; color:#1E293B; flex:1; }
+    .s-line { display:flex; justify-content:space-between; border-bottom:1px dotted #CBD5E1; padding:0.7mm 0; }
+    .s-line strong { color:var(--navy); }
+    .s-foot { background:#FEF2F2; border-top:1px solid #FECACA; padding:1.8mm 3mm; font-size:6.8pt; font-weight:800; color:var(--red); text-align:center; }
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background:#FFF; padding:0; }
+      .controls { display:none; }
+      .sheet { box-shadow:none; width:210mm; padding:6mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <div class="controls-top">
+      <div><strong>AlarmLock Battery Service Stickers</strong> &mdash; Editable A4 Sheet</div>
+      <div style="display:flex; gap:8px;">
+        <a href="print-a4-max.html" class="btn alt">&larr; Print Station</a>
+        <a href="index.html" class="btn alt">Website</a>
+        <button type="button" class="btn" onclick="window.print()">Print A4 Sheet</button>
+      </div>
+    </div>
+    <div class="controls-grid">
+      <div><label for="stDate">Installed Date</label><input type="text" id="stDate" value="____ / ____ / 2026" /></div>
+      <div><label for="stDue">Next Test Due</label><input type="text" id="stDue" value="____ / ____ / 2029" /></div>
+      <div><label for="stSpec">Battery Spec</label><input type="text" id="stSpec" value="12V 7.2Ah SLA" /></div>
+      <div><label for="stTech">Technician</label><input type="text" id="stTech" value="AlarmLock Team" /></div>
+      <div><label for="stPhone">Service Phone</label><input type="text" id="stPhone" value="0800 420 420" /></div>
+      <div>
+        <label for="stCount">Stickers / A4 Page</label>
+        <select id="stCount">
+          <option value="24">24 stickers (3 × 8)</option>
+          <option value="18" selected>18 stickers (3 × 6)</option>
+          <option value="12">12 stickers (2 × 6)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <div id="stickerGrid" class="sticker-grid cols-3"></div>
+  </main>
+
+  <script>
+    const grid = document.getElementById("stickerGrid");
+    function render() {
+      const date = document.getElementById("stDate").value;
+      const due = document.getElementById("stDue").value;
+      const spec = document.getElementById("stSpec").value;
+      const tech = document.getElementById("stTech").value;
+      const phone = document.getElementById("stPhone").value;
+      const count = Number(document.getElementById("stCount").value);
+      grid.className = "sticker-grid " + (count === 12 ? "cols-2" : "cols-3");
+      let html = "";
+      for (let i = 0; i < count; i++) {
+        html += `
+          <div class="sticker">
+            <div class="s-head">
+              <div class="s-brand">Alarm<span>Lock</span></div>
+              <div class="s-tag">Battery Service</div>
+            </div>
+            <div class="s-body">
+              <div class="s-line"><span>Battery:</span><strong>${spec}</strong></div>
+              <div class="s-line"><span>Installed:</span><strong>${date}</strong></div>
+              <div class="s-line"><span>Check Due:</span><strong>${due}</strong></div>
+              <div class="s-line"><span>Tech:</span><strong>${tech}</strong></div>
+            </div>
+            <div class="s-foot">Service: ${phone} &bull; 09 299 6007 &bull; alarmlock.co.nz</div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+    ["stDate","stDue","stSpec","stTech","stPhone","stCount"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+    render();
+  </script>
+</body>
+</html>

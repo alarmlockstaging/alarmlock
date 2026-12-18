@@ -1,421 +1,207 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-NZ">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Max-A4 Print Sheet (10 Cards per A4 — 8.6 cm × 5.4 cm) | AlarmLock NZ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <title>A4 Max Print Station | AlarmLock Total Security</title>
   <style>
-    :root {
-      --red: #D91E2A;
-      --red-dark: #A6141E;
-      --dark: #0F172A;
-      --slate: #1E293B;
-      --gray: #475569;
-      --card-w: 86mm;
-      --card-h: 54mm;
-      --grid-gap: 0mm;
-    }
+    :root { --red:#D91E2A; --red-d:#A6141E; --navy:#0B1426; --navy2:#1E293B; --border:#CBD5E1; --off:#F8FAFC; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#CBD5E1; color:#0F172A; padding:18px; }
+    .panel { max-width:210mm; margin:0 auto 14px; background:var(--navy); color:#FFF; padding:18px; border-radius:12px; border-bottom:4px solid var(--red); }
+    .panel-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+    .panel h1 { font-size:1.28rem; font-weight:900; }
+    .btn { background:var(--red); color:#FFF; border:none; padding:9px 15px; border-radius:7px; font-weight:800; cursor:pointer; font-size:0.85rem; text-decoration:none; display:inline-block; }
+    .btn.alt { background:#334155; }
+    .btn.tab.active { background:#FFF; color:var(--navy); }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .fields { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:9px; }
+    .fields label { display:block; font-size:0.7rem; color:#FCA5A5; font-weight:800; text-transform:uppercase; margin-bottom:3px; }
+    .fields input, .fields select { width:100%; padding:7px 9px; border-radius:6px; border:1px solid #475569; font-size:0.84rem; background:#FFF; color:#0F172A; }
+    .quick-links { margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.14); display:flex; flex-wrap:wrap; gap:14px; font-size:0.82rem; }
+    .quick-links a { color:#93C5FD; font-weight:700; text-decoration:underline; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #E2E8F0;
-      color: var(--dark);
-      min-height: 100vh;
-    }
-
-    .toolbar {
-      background: var(--dark);
-      color: #FFFFFF;
-      padding: 16px 24px;
-      border-bottom: 4px solid var(--red);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
-    }
-
-    .toolbar-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .toolbar-title h1 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .toolbar-title p {
-      font-size: 0.82rem;
-      color: #CBD5E1;
-      margin-top: 3px;
-    }
-
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 10px 15px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:hover { transform: translateY(-1px); }
-
-    .btn-red {
-      background: var(--red);
-      color: #FFFFFF;
-    }
-
-    .btn-red:hover { background: var(--red-dark); }
-
-    .btn-white {
-      background: #FFFFFF;
-      color: var(--dark);
-      border-color: #CBD5E1;
-    }
-
-    .controls-bar {
-      max-width: 1140px;
-      margin: 18px auto 0;
-      padding: 14px 20px;
-      background: #FFFFFF;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .control-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .control-group label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--gray);
-    }
-
-    .ctrl-input {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1.5px solid #CBD5E1;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--dark);
-      background: #F8FAFC;
-    }
-
-    .download-strip {
-      max-width: 1140px;
-      margin: 14px auto 0;
-      padding: 12px 18px;
-      background: #FFFFFF;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .download-strip-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .download-strip span {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--slate);
-    }
-
-    .dl-pill {
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: #FEF2F2;
-      color: var(--red-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid #FECACA;
-    }
-
-    .dl-pill:hover {
-      background: var(--red);
-      color: #FFFFFF;
-      border-color: var(--red);
-    }
-
-    .sheet-stats {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--gray);
-    }
-
-    .sheets-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-      margin: 22px auto 48px;
-    }
-
-    /* Exact A4 Portrait Canvas Preview (210mm x 297mm) */
+    /* A4 Sheet */
     .a4-sheet {
-      width: 210mm;
-      height: 297mm;
-      background: #FFFFFF;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      width:210mm; min-height:297mm; margin:0 auto 18px; background:#FFF; padding:8mm;
+      box-shadow:0 14px 36px rgba(0,0,0,0.22); page-break-after:always;
+    }
+    .cards-grid {
+      display:grid;
+      grid-template-columns: repeat(2, 86mm);
+      grid-auto-rows: 54mm;
+      gap: 3mm 6mm;
       justify-content: center;
-      position: relative;
-      overflow: hidden;
+      align-content: start;
     }
-
-    .a4-badge {
-      position: absolute;
-      top: 4mm;
-      left: 19mm;
-      right: 19mm;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #64748B;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .bcard {
+      width:86mm; height:54mm; border:0.3mm dashed #94A3B8; border-radius:2mm; overflow:hidden; position:relative;
+      display:flex; flex-direction:column; justify-content:space-between;
     }
+    /* Front */
+    .bcard-front { background:linear-gradient(135deg, var(--navy) 0%, var(--navy2) 65%, var(--red-d) 100%); color:#FFF; padding:5mm 6mm; }
+    .bf-top { display:flex; justify-content:space-between; align-items:flex-start; }
+    .bf-logo { background:#FFF; padding:1.5mm 3mm; border-radius:2mm; }
+    .bf-logo img { height:8mm; display:block; }
+    .bf-nfc { font-size:6.5pt; font-weight:800; color:#FCA5A5; border:0.8px solid rgba(255,255,255,0.3); padding:1px 5px; border-radius:999px; }
+    .bf-name { font-size:13pt; font-weight:900; letter-spacing:-0.01em; margin-top:3mm; }
+    .bf-role { font-size:7.6pt; color:#FCA5A5; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; }
+    .bf-contacts { font-size:7.3pt; line-height:1.45; color:rgba(255,255,255,0.92); border-top:1px solid rgba(255,255,255,0.2); padding-top:2mm; }
+    /* Back */
+    .bcard-back { background:#FFF; border-top:4mm solid var(--red); padding:4mm 5mm; display:grid; grid-template-columns:1fr auto; align-items:center; gap:4mm; }
+    .bb-text h4 { color:var(--navy); font-size:10.5pt; font-weight:900; margin-bottom:1.5mm; }
+    .bb-text ul { list-style:none; font-size:7.2pt; color:#334155; line-height:1.5; }
+    .bb-text li::before { content:"• "; color:var(--red); font-weight:900; }
+    .bb-qr { text-align:center; }
+    .bb-qr img { width:22mm; height:22mm; border:1px solid var(--navy); padding:1mm; border-radius:1.5mm; display:block; margin:0 auto 1mm; }
+    .bb-qr small { font-size:6pt; font-weight:800; color:var(--navy); }
+    .bb-strip { grid-column:1 / -1; background:var(--navy); color:#FFF; font-size:6.5pt; text-align:center; padding:1.4mm 2mm; border-radius:1.2mm; font-weight:700; }
 
-    /* 2 Columns x 5 Rows = 10 Cards per A4 Sheet (172mm x 270mm) */
-    .a4-max-grid {
-      display: grid;
-      grid-template-columns: repeat(2, var(--card-w));
-      grid-template-rows: repeat(5, var(--card-h));
-      gap: var(--grid-gap);
-      justify-content: center;
-      align-content: center;
-    }
-
-    .max-card-cell {
-      width: var(--card-w);
-      height: var(--card-h);
-      position: relative;
-      overflow: hidden;
-      background: #FFFFFF;
-      border: 0.25mm dashed #94A3B8;
-    }
-
-    .max-card-cell img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
+    .mini-flyers { display:grid; grid-template-columns:1fr; gap:6mm; }
+    .half-flyer { border:0.3mm dashed #94A3B8; padding:8mm; border-radius:4px; background:var(--off); display:grid; grid-template-columns:1.2fr 0.8fr; gap:6mm; align-items:center; }
+    @page { size: A4 portrait; margin: 0; }
     @media print {
-      html, body {
-        width: 210mm;
-        background: #FFFFFF !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .sheets-wrapper {
-        margin: 0 !important;
-        gap: 0 !important;
-        display: block;
-      }
-      .a4-sheet {
-        width: 210mm;
-        height: 297mm;
-        margin: 0;
-        padding: 0;
-        box-shadow: none;
-        page-break-after: always;
-        break-after: page;
-      }
-      .a4-sheet:last-child {
-        page-break-after: auto;
-        break-after: auto;
-      }
-      @page {
-        size: A4 portrait;
-        margin: 0;
-      }
+      body { background:#FFF; padding:0; }
+      .panel { display:none; }
+      .a4-sheet { box-shadow:none; margin:0; }
     }
   </style>
 </head>
 <body>
-  <header class="toolbar no-print">
-    <div class="toolbar-inner">
-      <div class="toolbar-title">
-        <h1>Max-A4 Full-Sheet Print Station (10 Cards per A4 Page &bull; 8.6 cm &times; 5.4 cm)</h1>
-        <p>2 Columns &times; 5 Rows = 10 Cards (172 mm &times; 270 mm) &bull; Zero-Waste A4 Layout</p>
-      </div>
-      <div class="toolbar-actions">
-        <a href="flyers-card.html" class="btn btn-white">&larr; 6 Flyer Designs</a>
-        <a href="print-card.html" class="btn btn-white">Director Calling Card</a>
-        <button type="button" class="btn btn-red" onclick="window.print()">Print Full A4 / Save PDF</button>
+  <div class="panel">
+    <div class="panel-head">
+      <h1>AlarmLock &mdash; A4 Max Print Station</h1>
+      <div style="display:flex; gap:8px;">
+        <a href="index.html" class="btn alt">Back to Website</a>
+        <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
       </div>
     </div>
-  </header>
 
-  <section class="controls-bar no-print">
-    <div class="control-group">
-      <label for="sheetPresetSelect">Full-A4 Sheet Content (10 Cards / Sheet)</label>
-      <select id="sheetPresetSelect" class="ctrl-input">
-        <option value="flyers-mix-10" selected>All 6 Flyer Designs — Max A4 Mix (10 Cards on 1 A4 Sheet)</option>
-        <option value="flyers-all-30">All 6 Flyer Designs &times; 5 Each (30 Cards across 3 Full A4 Sheets)</option>
-        <option value="flyer-1">Flyer Design 1 Only — 25+ Years Trusted Security (10 Cards / 1 A4)</option>
-        <option value="flyer-2">Flyer Design 2 Only — Smart &amp; Digital Door Locks (10 Cards / 1 A4)</option>
-        <option value="flyer-3">Flyer Design 3 Only — Fast Mobile Locksmith (10 Cards / 1 A4)</option>
-        <option value="flyer-4">Flyer Design 4 Only — Car Keys, Remotes &amp; Gates (10 Cards / 1 A4)</option>
-        <option value="flyer-5">Flyer Design 5 Only — New Home Security Checklist (10 Cards / 1 A4)</option>
-        <option value="flyer-6">Flyer Design 6 Only — Complete 5-Pillar Security (10 Cards / 1 A4)</option>
-        <option value="card-front-10">Mel Garcia Calling Card — Front Only (10 Cards / 1 A4)</option>
-        <option value="card-back-10">Mel Garcia Calling Card — Back Only (10 Cards / 1 A4)</option>
-        <option value="card-duplex-20">Mel Garcia Calling Card — Duplex Pair (10 Fronts Page 1 + 10 Backs Page 2)</option>
-      </select>
+    <div class="tabs">
+      <button type="button" class="btn alt tab active" data-mode="front-back">Calling Cards (Front + Back, 10/sheet)</button>
+      <button type="button" class="btn alt tab" data-mode="front">Calling Cards (All Front, 10/sheet)</button>
+      <button type="button" class="btn alt tab" data-mode="back">Calling Cards (All Back, 10/sheet)</button>
+      <button type="button" class="btn alt tab" data-mode="flyer-a5">2&times; A5 Mini Flyers / A4</button>
     </div>
 
-    <div class="control-group">
-      <label for="gapSelect">Cut-Line Spacing</label>
-      <select id="gapSelect" class="ctrl-input">
-        <option value="0mm" selected>Zero-Gap Shared Trim Lines (172 mm &times; 270 mm — Single-Slice Cuts)</option>
-        <option value="2mm">2 mm Gutter Between Cards (174 mm &times; 278 mm — Still 10 per A4)</option>
-      </select>
+    <div class="fields">
+      <div><label for="pName">Card Name</label><input type="text" id="pName" value="Mel Garcia" /></div>
+      <div><label for="pRole">Role / Title</label><input type="text" id="pRole" value="Director &amp; Locksmith" /></div>
+      <div><label for="pMob">Mobile</label><input type="text" id="pMob" value="021 946 115" /></div>
+      <div><label for="pFree">Freephone</label><input type="text" id="pFree" value="0800 420 420" /></div>
+      <div><label for="pEmail">Email</label><input type="text" id="pEmail" value="info@alarmlock.co.nz" /></div>
+      <div><label for="pUrl">QR / NFC URL</label><input type="text" id="pUrl" value="https://alarmlock.co.nz/card.html" /></div>
     </div>
-  </section>
 
-  <div class="download-strip no-print">
-    <div class="download-strip-left">
-      <span>Ready-to-Print 300 DPI Full-A4 PNGs:</span>
-      <a href="images/a4-max-flyers-10up.png" download="AlarmLock_A4_Max_10up_Flyers.png" class="dl-pill">Download 10-Up Flyers A4 PNG</a>
-      <a href="images/a4-max-calling-cards-10up.png" download="AlarmLock_A4_Max_10up_Calling_Cards.png" class="dl-pill">Download 10-Up Calling Cards A4 PNG</a>
+    <div class="quick-links">
+      <span>Dedicated Full-Page Print Tools:</span>
+      <a href="flyer.html">Full A4 Promotional Flyer &rarr;</a>
+      <a href="battery-stickers.html">Battery Service Stickers Sheet &rarr;</a>
+      <a href="card.html">Live Digital Calling Card &rarr;</a>
     </div>
-    <div class="sheet-stats">Tip: Set printer scale to <strong>100% / Actual Size</strong></div>
   </div>
 
-  <main id="sheetsWrapper" class="sheets-wrapper"></main>
+  <div id="printMount"></div>
 
   <script>
-    const FLYER_FILES = [
-      { img: "images/flyer-1.png", alt: "Flyer 1 — 25+ Years Trusted Security" },
-      { img: "images/flyer-2.png", alt: "Flyer 2 — Smart & Digital Door Locks" },
-      { img: "images/flyer-3.png", alt: "Flyer 3 — Fast Mobile Locksmith" },
-      { img: "images/flyer-4.png", alt: "Flyer 4 — Car Keys, Remotes & Gates" },
-      { img: "images/flyer-5.png", alt: "Flyer 5 — New Home Security Checklist" },
-      { img: "images/flyer-6.png", alt: "Flyer 6 — Complete 5-Pillar Security" }
-    ];
+    let mode = "front-back";
+    const mount = document.getElementById("printMount");
 
-    function renderA4Sheet(items, sheetLabel) {
-      const cells = items.map(item => `
-        <div class="max-card-cell">
-          <img src="${item.img}" alt="${item.alt}" />
-        </div>
-      `).join("");
-
+    function cardFront(d) {
       return `
-        <section class="a4-sheet">
-          <div class="a4-badge no-print">
-            <span>${sheetLabel}</span>
-            <span>10 Cards (2 &times; 5) &bull; 8.6 cm &times; 5.4 cm Each</span>
+        <div class="bcard bcard-front">
+          <div class="bf-top">
+            <div class="bf-logo"><img src="assets/alarmlock-logo.svg" alt="AlarmLock" /></div>
+            <span class="bf-nfc">QR / NFC</span>
           </div>
-          <div class="a4-max-grid">
-            ${cells}
+          <div>
+            <div class="bf-name">${d.name}</div>
+            <div class="bf-role">${d.role}</div>
           </div>
-        </section>
+          <div class="bf-contacts">
+            <strong>M:</strong> ${d.mob} &nbsp;|&nbsp; <strong>Free:</strong> ${d.free}<br>
+            <strong>E:</strong> ${d.email} &nbsp;|&nbsp; <strong>Tel:</strong> 09 299 6007<br>
+            Unit 3, 19 Ormiston Rd, East Tamaki 2019
+          </div>
+        </div>
       `;
     }
 
-    function updateSheets() {
-      const preset = document.getElementById("sheetPresetSelect").value;
-      const wrapper = document.getElementById("sheetsWrapper");
+    function cardBack(d) {
+      const qr = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=0B1426&bgcolor=FFFFFF&data=" + encodeURIComponent(d.url);
+      return `
+        <div class="bcard bcard-back">
+          <div class="bb-text">
+            <h4>AlarmLock Total Security</h4>
+            <ul>
+              <li>Digital &amp; Mechanical Locks</li>
+              <li>Key Cutting &amp; Car Keys</li>
+              <li>Gate Automation &amp; Remotes</li>
+              <li>DSC &amp; Paradox Alarms</li>
+              <li>Provision-ISR &amp; Uniview CCTV</li>
+            </ul>
+          </div>
+          <div class="bb-qr">
+            <img src="${qr}" alt="QR Code" />
+            <small>TAP / SCAN CARD</small>
+          </div>
+          <div class="bb-strip">25+ Years Auckland Trusted &bull; 0800 420 420 &bull; alarmlock.co.nz</div>
+        </div>
+      `;
+    }
 
-      if (preset === "flyers-mix-10") {
-        const mix = [
-          FLYER_FILES[0], FLYER_FILES[1],
-          FLYER_FILES[2], FLYER_FILES[3],
-          FLYER_FILES[4], FLYER_FILES[5],
-          FLYER_FILES[0], FLYER_FILES[1],
-          FLYER_FILES[2], FLYER_FILES[5]
-        ];
-        wrapper.innerHTML = renderA4Sheet(mix, "Page 1 of 1 — All 6 Flyer Designs (10-Card Full A4 Mix)");
-      } else if (preset === "flyers-all-30") {
-        // 5 copies of each of the 6 designs = 30 cards across 3 full 10-card A4 sheets
-        const all30 = [];
-        FLYER_FILES.forEach(f => {
-          for (let i = 0; i < 5; i++) all30.push(f);
-        });
-        const s1 = renderA4Sheet(all30.slice(0, 10), "Page 1 of 3 — Designs 1 & 2 (10 Cards)");
-        const s2 = renderA4Sheet(all30.slice(10, 20), "Page 2 of 3 — Designs 3 & 4 (10 Cards)");
-        const s3 = renderA4Sheet(all30.slice(20, 30), "Page 3 of 3 — Designs 5 & 6 (10 Cards)");
-        wrapper.innerHTML = s1 + s2 + s3;
-      } else if (preset.startsWith("flyer-")) {
-        const idx = parseInt(preset.split("-")[1], 10) - 1;
-        const chosen = FLYER_FILES[idx] || FLYER_FILES[0];
-        wrapper.innerHTML = renderA4Sheet(Array(10).fill(chosen), `Page 1 of 1 — ${chosen.alt} (10 Copies)`);
-      } else if (preset === "card-front-10") {
-        const front = { img: "images/calling-card-front.png", alt: "Mel Garcia Calling Card Front" };
-        wrapper.innerHTML = renderA4Sheet(Array(10).fill(front), "Page 1 of 1 — Mel Garcia Calling Card Fronts (10 Copies)");
-      } else if (preset === "card-back-10") {
-        const back = { img: "images/calling-card-back.png", alt: "Mel Garcia Calling Card Back" };
-        wrapper.innerHTML = renderA4Sheet(Array(10).fill(back), "Page 1 of 1 — Mel Garcia Calling Card Backs (10 Copies)");
-      } else if (preset === "card-duplex-20") {
-        const front = { img: "images/calling-card-front.png", alt: "Mel Garcia Calling Card Front" };
-        const back = { img: "images/calling-card-back.png", alt: "Mel Garcia Calling Card Back" };
-        const p1 = renderA4Sheet(Array(10).fill(front), "Page 1 of 2 — Calling Card Fronts (10 Copies)");
-        const p2 = renderA4Sheet(Array(10).fill(back), "Page 2 of 2 — Calling Card Backs (10 Copies)");
-        wrapper.innerHTML = p1 + p2;
+    function render() {
+      const d = {
+        name: document.getElementById("pName").value,
+        role: document.getElementById("pRole").value,
+        mob: document.getElementById("pMob").value,
+        free: document.getElementById("pFree").value,
+        email: document.getElementById("pEmail").value,
+        url: document.getElementById("pUrl").value,
+      };
+      const qr = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&color=0B1426&bgcolor=FFFFFF&data=" + encodeURIComponent(d.url);
+
+      if (mode === "front") {
+        mount.innerHTML = `<section class="a4-sheet"><div class="cards-grid">${Array(10).fill(0).map(() => cardFront(d)).join("")}</div></section>`;
+      } else if (mode === "back") {
+        mount.innerHTML = `<section class="a4-sheet"><div class="cards-grid">${Array(10).fill(0).map(() => cardBack(d)).join("")}</div></section>`;
+      } else if (mode === "front-back") {
+        mount.innerHTML = `
+          <section class="a4-sheet"><div class="cards-grid">${Array(10).fill(0).map(() => cardFront(d)).join("")}</div></section>
+          <section class="a4-sheet"><div class="cards-grid">${Array(10).fill(0).map(() => cardBack(d)).join("")}</div></section>
+        `;
+      } else if (mode === "flyer-a5") {
+        const block = `
+          <div class="half-flyer">
+            <div>
+              <img src="assets/alarmlock-logo.svg" alt="AlarmLock" style="height:12mm; margin-bottom:3mm;" />
+              <h2 style="font-size:16pt; color:#0B1426; margin-bottom:2mm;">Auckland&rsquo;s Trusted Locksmiths &amp; Security Specialists</h2>
+              <p style="font-size:9.5pt; color:#334155; line-height:1.45; margin-bottom:3mm;">Yale digital locks &bull; Lockwood deadbolts &bull; Transponder car keys &bull; Gate motors &amp; remotes &bull; DSC/Paradox alarms &bull; Provision-ISR/Uniview CCTV.</p>
+              <div style="font-size:15pt; font-weight:900; color:#D91E2A;">${d.free} &bull; ${d.mob}</div>
+              <div style="font-size:8.5pt; color:#475569; margin-top:1mm;">Unit 3, 19 Ormiston Rd, East Tamaki &bull; ${d.email}</div>
+            </div>
+            <div style="text-align:center;">
+              <img src="${qr}" alt="QR Code" style="width:32mm; height:32mm; border:2px solid #0B1426; padding:2px; border-radius:6px; margin:0 auto 2mm; display:block;" />
+              <div style="font-size:8pt; font-weight:800; color:#0B1426;">SCAN TO CALL / BOOK</div>
+            </div>
+          </div>
+        `;
+        mount.innerHTML = `<section class="a4-sheet"><div class="mini-flyers">${block}${block}</div></section>`;
       }
     }
 
-    updateSheets();
-    document.getElementById("sheetPresetSelect").addEventListener("change", updateSheets);
-    document.getElementById("gapSelect").addEventListener("change", (e) => {
-      document.documentElement.style.setProperty("--grid-gap", e.target.value);
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        mode = btn.getAttribute("data-mode");
+        render();
+      });
     });
+    ["pName","pRole","pMob","pFree","pEmail","pUrl"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", render);
+    });
+    render();
   </script>
 </body>
 </html>
