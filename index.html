@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AlarmLock NZ | Simple, Reliable Security in Auckland</title>
+  <link rel="icon" type="image/svg+xml" href="assets/alarmlock-logo.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -71,18 +72,14 @@
   <!-- Sticky Top Navigation -->
   <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0B1426]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-      
-      <!-- Brand Logo (Inline SVG) -->
+
+      <!-- Brand Logo (Inline SVG + asset fallback) -->
       <button type="button" onclick="navigate('home')" class="flex items-center shrink-0 focus:outline-none" aria-label="AlarmLock Home">
         <span class="inline-flex items-center bg-white rounded-md px-2 py-1 border border-slate-100 dark:border-slate-700/60">
           <svg viewBox="0 0 225 56" class="h-8 sm:h-9 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alarmlock Total Security">
-            <!-- Bold Red "Alarm" -->
             <text x="4" y="34" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="31" fill="#D91E2A" letter-spacing="-0.8">Alarm</text>
-            <!-- Black Italic "lock" -->
             <text x="98" y="34" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="33" fill="#0B1426" letter-spacing="-0.5">lock</text>
-            <!-- Red Horizontal Bar -->
             <rect x="4" y="39" width="214" height="3.2" rx="1.6" fill="#D91E2A" />
-            <!-- Black Italic "Total Security" -->
             <text x="111" y="53" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-style="italic" font-weight="700" font-size="11.5" fill="#0B1426" letter-spacing="2.1">TOTAL SECURITY</text>
           </svg>
         </span>
@@ -99,12 +96,10 @@
       <!-- Right Actions: Theme Toggle + Book an Appointment -->
       <div class="flex items-center gap-2 sm:gap-3">
         <button type="button" id="themeToggle" onclick="toggleTheme()" class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle light and dark mode" title="Toggle theme">
-          <!-- Sun icon (shown in dark mode) -->
           <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4"></circle>
             <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
           </svg>
-          <!-- Moon icon (shown in light mode) -->
           <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
           </svg>
@@ -139,7 +134,7 @@
     <section id="page-home" class="page-view active">
       <div class="max-w-3xl mx-auto text-center py-8 sm:py-14">
         <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-alarm-red bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900/60 px-3 py-1 rounded-full mb-5">
-          East Tamaki, Auckland • Commercial &amp; Residential
+          East Tamaki, Auckland &bull; Commercial &amp; Residential
         </p>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-alarm-navy dark:text-white leading-tight">
           Simple, reliable security for Auckland homes and businesses.
@@ -229,7 +224,7 @@
         <div>
           <h1 class="text-3xl font-extrabold tracking-tight text-alarm-navy dark:text-white">About Us</h1>
           <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            <strong>AlarmLock Security Services Limited</strong> is based in East Tamaki, Auckland, providing straightforward, dependable security solutions for homes and commercial sites. Whether you need a new intruder alarm, a keyless smart lock, or an automatic gate repair, we focus on clean installation and clear communication.
+            <strong>AlarmLock Security Services Limited</strong> (NZBN: 9429041774168) is based in East Tamaki, Auckland, providing straightforward, dependable security solutions for homes and commercial sites. Whether you need a new intruder alarm, a keyless smart lock, or an automatic gate repair, we focus on clean installation and clear communication.
           </p>
         </div>
 
@@ -259,10 +254,13 @@
           </div>
         </div>
 
-        <div class="pt-2">
+        <div class="pt-2 flex flex-wrap gap-3">
           <button type="button" onclick="openBooking()" class="px-6 py-3 rounded-xl bg-alarm-red hover:bg-alarm-redDark text-white font-semibold text-sm transition-colors">
             Book an Appointment
           </button>
+          <a href="battery-stickers.html" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-alarm-navy dark:text-white font-semibold text-sm hover:border-alarm-red transition-colors">
+            Print Suite &amp; Collateral
+          </a>
         </div>
       </div>
     </section>
@@ -408,8 +406,9 @@
   <!-- Minimal Footer -->
   <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1426] py-6">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-      <p>© 2026 AlarmLock Security Services Limited • East Tamaki, Auckland</p>
+      <p>&copy; 2026 AlarmLock Security Services Limited &bull; East Tamaki, Auckland</p>
       <div class="flex items-center gap-5">
+        <a href="battery-stickers.html" class="hover:text-alarm-red transition-colors">Print Suite</a>
         <a href="mailto:info@alarmlock.co.nz" class="hover:text-alarm-red transition-colors">info@alarmlock.co.nz</a>
         <a href="https://www.alarmlock.co.nz" target="_blank" rel="noopener" class="hover:text-alarm-red transition-colors">www.alarmlock.co.nz</a>
       </div>
@@ -426,6 +425,7 @@
         name: 'DSC PowerSeries Neo HS2016 Kit',
         category: 'alarms',
         categoryLabel: 'Alarms',
+        image: 'assets/images/dsc-neo-hs2016.svg',
         desc: 'Reliable hybrid intruder alarm panel with keypad and expandable PowerG wireless zones.'
       },
       {
@@ -433,6 +433,7 @@
         name: 'Paradox Spectra/Magellan Panel',
         category: 'alarms',
         categoryLabel: 'Alarms',
+        image: 'assets/images/paradox-spectra.svg',
         desc: 'Trusted NZ home and commercial alarm system with clear Stay/Away arming.'
       },
       {
@@ -440,6 +441,7 @@
         name: 'Hikvision AX Hybrid Pro',
         category: 'alarms',
         categoryLabel: 'Alarms',
+        image: 'assets/images/uniview-4mp-ip.svg',
         desc: 'Modern wired/wireless alarm panel with smartphone app control and camera integration.'
       },
       {
@@ -447,6 +449,7 @@
         name: 'Smart Keypad/NFC Door Lock',
         category: 'locks',
         categoryLabel: 'Smart Locks',
+        image: 'assets/images/keypad-lock.svg',
         desc: 'Keyless PIN code and proximity tag lock for clean residential or office entry.'
       },
       {
@@ -454,6 +457,7 @@
         name: 'Automatic Sliding Gate Motor',
         category: 'gates-cctv',
         categoryLabel: 'Gates & CCTV',
+        image: 'assets/images/gate-motor.svg',
         desc: 'Smooth 24V sliding gate operator with rolling-code remotes and manual key override.'
       },
       {
@@ -461,11 +465,11 @@
         name: 'HD CCTV Camera Kit',
         category: 'gates-cctv',
         categoryLabel: 'Gates & CCTV',
+        image: 'assets/images/provision-isr-4k.svg',
         desc: 'Weatherproof night-vision cameras with local recorder and mobile live viewing.'
       }
     ];
 
-    // Theme Handling (Light mode default)
     function applyTheme(mode) {
       if (mode === 'dark') {
         document.documentElement.classList.add('dark');
@@ -480,7 +484,6 @@
       applyTheme(isDark ? 'light' : 'dark');
     }
 
-    // SPA Navigation
     function navigate(page) {
       document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
       const target = document.getElementById(`page-${page}`);
@@ -518,7 +521,6 @@
       }, 220);
     }
 
-    // Product Rendering & Filtering
     function filterProducts(cat) {
       document.querySelectorAll('.filter-pill').forEach(pill => {
         const active = pill.getAttribute('data-filter') === cat;
@@ -533,20 +535,26 @@
       const grid = document.getElementById('productGrid');
       const items = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === cat);
       grid.innerHTML = items.map(p => `
-        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
           <div>
-            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-alarm-red bg-red-50 dark:bg-red-950/50 px-2.5 py-1 rounded-full mb-3">${escapeHtml(p.categoryLabel)}</span>
-            <h2 class="text-lg font-bold text-alarm-navy dark:text-white leading-snug">${escapeHtml(p.name)}</h2>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(p.desc)}</p>
+            <div class="h-40 bg-slate-950/95 flex items-center justify-center p-3 border-b border-slate-200 dark:border-slate-800">
+              <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}" class="max-h-full w-auto object-contain rounded-lg" onerror="this.parentElement.style.display='none'" />
+            </div>
+            <div class="p-6">
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-alarm-red bg-red-50 dark:bg-red-950/50 px-2.5 py-1 rounded-full mb-3">${escapeHtml(p.categoryLabel)}</span>
+              <h2 class="text-lg font-bold text-alarm-navy dark:text-white leading-snug">${escapeHtml(p.name)}</h2>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(p.desc)}</p>
+            </div>
           </div>
-          <button type="button" onclick="openBooking('${escapeAttr(p.name)}')" class="mt-5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-alarm-red text-alarm-navy hover:text-white dark:bg-slate-800 dark:text-white dark:hover:bg-alarm-red text-sm font-semibold transition-colors">
-            Book Install
-          </button>
+          <div class="px-6 pb-6">
+            <button type="button" onclick="openBooking('${escapeAttr(p.name)}')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-alarm-red text-alarm-navy hover:text-white dark:bg-slate-800 dark:text-white dark:hover:bg-alarm-red text-sm font-semibold transition-colors">
+              Book Install
+            </button>
+          </div>
         </article>
       `).join('');
     }
 
-    // CRM localStorage helpers (alarmlock_crm_state_v3)
     function readCrmState() {
       try {
         const raw = localStorage.getItem(CRM_STORAGE_KEY);
@@ -604,8 +612,8 @@
       list.innerHTML = webJobs.map(j => `
         <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
           <div>
-            <p class="font-semibold text-alarm-navy dark:text-white">${escapeHtml(j.customerName || 'Customer')} — <span class="font-normal text-slate-600 dark:text-slate-300">${escapeHtml(j.service || 'Appointment')}</span></p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(j.address || '')} • ${escapeHtml(formatDisplayDate(j.preferredDate))}</p>
+            <p class="font-semibold text-alarm-navy dark:text-white">${escapeHtml(j.customerName || 'Customer')} &mdash; <span class="font-normal text-slate-600 dark:text-slate-300">${escapeHtml(j.service || 'Appointment')}</span></p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(j.address || '')} &bull; ${escapeHtml(formatDisplayDate(j.preferredDate))}</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${escapeHtml(j.ref || j.id)}</span>
@@ -615,7 +623,6 @@
       `).join('');
     }
 
-    // Handle Booking Submission
     document.getElementById('bookingForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const form = e.target;
@@ -630,7 +637,6 @@
       const ref = generateRef();
       const nowIso = new Date().toISOString();
 
-      // 1. Auto-save to CRM Knowledge Base (alarmlock_crm_state_v3)
       const crm = readCrmState();
       let customer = crm.customers.find(c =>
         (c.email && c.email.toLowerCase() === email.toLowerCase()) ||
@@ -674,8 +680,7 @@
       crm.jobs.push(newJob);
       writeCrmState(crm);
 
-      // 2. Prepare mailto link to info@alarmlock.co.nz
-      const subject = `New Appointment Booking [${ref}] — ${service}`;
+      const subject = `New Appointment Booking [${ref}] \u2014 ${service}`;
       const bodyLines = [
         `AlarmLock Website Booking (${ref})`,
         `----------------------------------------`,
@@ -691,7 +696,6 @@
       ];
       const mailtoHref = `mailto:info@alarmlock.co.nz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
 
-      // 3. Display Confirmation Card
       document.getElementById('confirmRef').textContent = ref;
       document.getElementById('confirmSummary').textContent =
         `Thank you, ${name}. Your request for ${service} (${formatDisplayDate(preferredDate)}) has been saved locally to the CRM as a New Job. Click below to open your email app and send this summary directly to info@alarmlock.co.nz.`;
@@ -712,7 +716,6 @@
       return String(str ?? '').replace(/'/g, "\\'");
     }
 
-    // Init
     (function init() {
       const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
       applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
