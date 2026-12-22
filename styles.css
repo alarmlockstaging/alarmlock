@@ -1,0 +1,62 @@
+/* AlarmLock NZ — v23 Custom Styles (paired with Tailwind CSS) */
+
+:root {
+  --alarm-red: #D91E2A;
+  --alarm-red-dark: #B31520;
+  --alarm-navy: #0B1426;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.5rem 0.25rem;
+  transition: color 0.15s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background-color: var(--alarm-red);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.18s ease;
+  border-radius: 999px;
+}
+
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.page-view {
+  display: none;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.page-view.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Native date/time input dark mode icon visibility */
+.dark input[type="datetime-local"] {
+  color-scheme: dark;
+}
