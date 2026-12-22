@@ -1,184 +1,348 @@
 <!DOCTYPE html>
-<html lang="en-NZ">
+<html lang="en-NZ" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us &amp; Book a Technician | AlarmLock Total Security</title>
-  <meta name="description" content="Call AlarmLock on 0800 420 420, 021 946 115, or 09 299 6007. Unit 3, 19 Ormiston Road, East Tamaki, Auckland 2019 (Mon-Fri by appointment)." />
+  <title>Contact & Book an Appointment | AlarmLock NZ</title>
+  <meta name="description" content="Book an appointment online (CRM auto-sync) or call AlarmLock NZ on 0800 420 420, 021 946 115, or 09 299 6007. Unit 3, 19 Ormiston Road, East Tamaki, Auckland 2019." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            alarm: {
+              red: '#D91E2A',
+              redDark: '#B31520',
+              navy: '#0B1426',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <span>Auckland Locksmiths &amp; Total Security &mdash; 25+ Years Experience</span>
-      <div class="top-bar-links">
-        <a href="tel:0800420420">Freephone: 0800 420 420</a>
-        <a href="tel:021946115">Mobile: 021 946 115</a>
-        <a href="tel:092996007">Office: 09 299 6007</a>
-        <a href="mailto:info@alarmlock.co.nz">info@alarmlock.co.nz</a>
+<body data-mode="standalone" data-page="contact" class="bg-slate-50 text-alarm-navy dark:bg-[#0B1120] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0B1426]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-4">
+      <!-- Brand Logo (Inline SVG) -->
+      <a href="index.html" class="flex items-center shrink-0 focus:outline-none" aria-label="AlarmLock Home">
+        <span class="inline-flex items-center bg-white rounded-md px-2 py-1 border border-slate-100 dark:border-slate-700/60">
+          <svg viewBox="0 0 225 56" class="h-8 sm:h-9 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alarmlock Total Security">
+          <!-- Bold Red "Alarm" -->
+          <text x="4" y="34" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="31" fill="#D91E2A" letter-spacing="-0.8">Alarm</text>
+          <!-- Black Italic "lock" -->
+          <text x="98" y="34" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="33" fill="#0B1426" letter-spacing="-0.5">lock</text>
+          <!-- Red Horizontal Bar -->
+          <rect x="4" y="39" width="214" height="3.2" rx="1.6" fill="#D91E2A" />
+          <!-- Black Italic "Total Security" -->
+          <text x="111" y="53" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-style="italic" font-weight="700" font-size="11.5" fill="#0B1426" letter-spacing="2.1">TOTAL SECURITY</text>
+        </svg>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation (EXACTLY 4 page links) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Primary Navigation">
+        <a href="index.html" data-nav="home" class="nav-link text-slate-600 dark:text-slate-300 hover:text-alarm-navy dark:hover:text-white">Home</a>
+        <a href="products.html" data-nav="product" class="nav-link text-slate-600 dark:text-slate-300 hover:text-alarm-navy dark:hover:text-white">Product</a>
+        <a href="about.html" data-nav="about" class="nav-link text-slate-600 dark:text-slate-300 hover:text-alarm-navy dark:hover:text-white">About Us</a>
+        <a href="contact.html" data-nav="contact" class="nav-link active text-alarm-navy dark:text-white hover:text-alarm-red dark:hover:text-alarm-red">Contact</a>
+      </nav>
+
+      <!-- Right Actions: Cart + Theme Toggle + Book an Appointment -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button type="button" id="openCartBtn" onclick="openCartDrawer()" class="relative p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Open Order and Quote Cart" title="Order &amp; Quote Cart">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-alarm-red text-white text-[10px] font-bold flex items-center justify-center leading-none">0</span>
+        </button>
+
+        <button type="button" id="themeToggle" onclick="toggleTheme()" class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle light and dark mode" title="Toggle theme">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="contact.html" class="inline-flex items-center justify-center rounded-lg bg-alarm-red hover:bg-alarm-redDark text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 transition-colors shadow-sm whitespace-nowrap">Book an Appointment</a>
+
+        <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200" aria-label="Toggle menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
       </div>
     </div>
-  </div>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand" aria-label="AlarmLock Total Security Home">
-        <img src="assets/alarmlock-logo.svg" alt="AlarmLock Total Security" class="brand-logo-img" />
-      </a>
-      <div class="nav-right">
-        <ul class="nav-menu" id="navMenu">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="products.html" class="nav-link">Products</a></li>
-          <li><a href="about.html" class="nav-link">About &amp; PSPLA</a></li>
-          <li><a href="contact.html" class="nav-link active">Contact</a></li>
-          <li><a href="print-a4-max.html" class="nav-link">Print Hub</a></li>
-        </ul>
-        <button type="button" class="cart-nav-btn" id="openCartBtn" aria-label="Open Order and Quote Cart">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-          <span>Cart</span>
-          <span class="cart-badge">0</span>
-        </button>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1426] px-4 py-3 space-y-1">
+      <a href="index.html" data-nav="home" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+      <a href="products.html" data-nav="product" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Product</a>
+      <a href="about.html" data-nav="about" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">About Us</a>
+      <a href="contact.html" data-nav="contact" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-alarm-navy dark:text-white bg-slate-100/70 dark:bg-slate-800/70">Contact</a>
     </div>
   </header>
 
-  <section class="page-header">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Contact &amp; Bookings</span></div>
-      <h1>Contact AlarmLock Total Security</h1>
-      <p>Book a mobile locksmith, request a product quote, or schedule an appointment at our East Tamaki workshop.</p>
-    </div>
-  </section>
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- PAGE 4: CONTACT -->
+    <section id="page-contact" class="page-view active">
+      <div class="mb-8">
+        <h1 class="text-3xl font-extrabold tracking-tight text-alarm-navy dark:text-white">Contact &amp; Book an Appointment</h1>
+        <p class="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          Bookings are automatically saved to the AlarmLock CRM as a <strong>New Job</strong> and prepared for <a href="mailto:info@alarmlock.co.nz" class="text-alarm-red hover:underline font-medium">info@alarmlock.co.nz</a>.
+        </p>
+      </div>
 
-  <section class="section">
-    <div class="container grid-2" style="align-items:start;">
-      <div>
-        <h2 style="font-size:1.85rem; color:var(--navy-slate); margin-bottom:12px;">Get in Touch Directly</h2>
-        <p style="color:var(--gray-600); margin-bottom:20px;">For immediate locksmith assistance or to arrange an appointment at East Tamaki, call or email below.</p>
-        <div class="contact-quick-list">
-          <div class="contact-quick-item">
-            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-            <div><strong>Freephone (Locksmiths &amp; Quotes)</strong><a href="tel:0800420420">0800 420 420</a></div>
-          </div>
-          <div class="contact-quick-item">
-            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
-            <div><strong>Locksmith Direct Mobile (Mel Garcia)</strong><a href="tel:021946115">021 946 115</a></div>
-          </div>
-          <div class="contact-quick-item">
-            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3"/></svg></div>
-            <div><strong>Office Landline</strong><a href="tel:092996007">09 299 6007</a></div>
-          </div>
-          <div class="contact-quick-item" style="border-color:var(--red-border); background-color:var(--red-light);">
-            <div class="icon-box" style="background-color:var(--white);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Contact Details + Map + CRM Auto-Sync -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-4">
             <div>
-              <strong style="color:var(--red-primary);">Alarms &amp; CCTV &mdash; Jesse Brillo (JB Electronics)</strong>
-              <a href="tel:0274977208" style="display:block;">027 4977 208</a>
-              <a href="mailto:jbelectronics@outlook.co.nz" style="font-size:0.9rem; color:var(--blue-accent); text-decoration:underline;">jbelectronics@outlook.co.nz</a>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Freephone (Locksmiths &amp; Quotes)</p>
+              <a href="tel:0800420420" class="mt-0.5 block text-lg font-extrabold text-alarm-red hover:underline">0800 420 420</a>
+            </div>
+            <div class="border-t border-slate-100 dark:border-slate-800 pt-3.5 grid grid-cols-2 gap-3">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Mobile (Mel Garcia)</p>
+                <a href="tel:021946115" class="mt-0.5 block text-sm font-bold text-alarm-navy dark:text-white hover:text-alarm-red">021 946 115</a>
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Office Landline</p>
+                <a href="tel:092996007" class="mt-0.5 block text-sm font-bold text-alarm-navy dark:text-white hover:text-alarm-red">09 299 6007</a>
+              </div>
+            </div>
+            <div class="border-t border-slate-100 dark:border-slate-800 pt-3.5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</p>
+              <a href="mailto:info@alarmlock.co.nz" class="mt-0.5 block text-sm sm:text-base font-semibold text-alarm-red hover:underline">info@alarmlock.co.nz</a>
+            </div>
+            <div class="border-t border-slate-100 dark:border-slate-800 pt-3.5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Location &amp; Hours</p>
+              <p class="mt-0.5 text-sm font-semibold text-alarm-navy dark:text-white">Unit 3, 19 Ormiston Road, East Tamaki, Auckland 2019</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">AlarmLock Security Services Limited &bull; Mon&ndash;Fri (By Appointment)</p>
+            </div>
+            <div class="border-t border-slate-100 dark:border-slate-800 pt-3.5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Website</p>
+              <a href="https://www.alarmlock.co.nz" target="_blank" rel="noopener" class="mt-0.5 block text-sm font-semibold text-alarm-navy dark:text-white hover:text-alarm-red transition-colors">www.alarmlock.co.nz</a>
             </div>
           </div>
-          <div class="contact-quick-item">
-            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-            <div><strong>Email Enquiries</strong><a href="mailto:info@alarmlock.co.nz">info@alarmlock.co.nz</a></div>
-          </div>
-          <div class="contact-quick-item">
-            <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <div><strong>Workshop Address &amp; Hours</strong><span style="font-size:1rem; display:block;">Unit 3, 19 Ormiston Road, East Tamaki, Auckland 2019</span><span style="font-size:0.86rem; font-weight:700; color:var(--red-primary);">Monday to Friday &mdash; By Appointment</span></div>
-          </div>
-        </div>
-        <div class="map-wrapper">
-          <iframe title="AlarmLock East Tamaki Location Map" width="100%" height="260" style="border:0; display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=174.8895%2C-36.9685%2C174.9045%2C-36.9605&amp;layer=mapnik&amp;marker=-36.9645%2C174.8970"></iframe>
-        </div>
-      </div>
 
-      <div class="form-card">
-        <h2 style="font-size:1.65rem; color:var(--navy-slate); margin-bottom:8px;">Book an Appointment or Quote</h2>
-        <p style="color:var(--gray-600); font-size:0.94rem; margin-bottom:20px;">Fill out the form below to prepare your booking or quote request email.</p>
-        <form id="bookingForm">
-          <div class="form-group"><label for="fullName">Your Name *</label><input type="text" id="fullName" class="form-control" placeholder="e.g. Sarah Thompson" required /></div>
-          <div class="form-group"><label for="phone">Phone Number *</label><input type="tel" id="phone" class="form-control" placeholder="e.g. 021 123 4567" required /></div>
-          <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" class="form-control" placeholder="e.g. sarah@example.co.nz" /></div>
-          <div class="form-group">
-            <label for="serviceSelect">Service or Product Needed *</label>
-            <select id="serviceSelect" class="form-control" required>
-              <option value="Locksmithing & Rekeying">Residential / Commercial Locksmithing &amp; Rekeying</option>
-              <option value="Digital Lock (Yale 3109 / Smart Lock)">Digital Door Lock (Yale 3109 / Smart Lock)</option>
-              <option value="Key Cutting & Automotive Keys">Key Cutting / Transponder Car Key</option>
-              <option value="Master Keying System">Master Keying System</option>
-              <option value="Gate Automation & Remotes">Gate Automation / Garage &amp; Gate Remotes</option>
-              <option value="Burglar Alarms (DSC / Paradox)">Burglar Alarm Kit or Service (DSC / Paradox)</option>
-              <option value="CCTV Cameras (Provision-ISR / Uniview)">CCTV System Quote (Provision-ISR / Uniview)</option>
-              <option value="Workshop Appointment (East Tamaki)">In-Store Appointment (19 Ormiston Rd, East Tamaki)</option>
-            </select>
+          <!-- JB Electronics Alarms & CCTV Routing (from v19) -->
+          <div class="bg-red-50 dark:bg-red-950/35 border border-red-200 dark:border-red-900/60 rounded-2xl p-5 space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-alarm-red">Alarms &amp; CCTV &mdash; JB Electronics</p>
+            <p class="text-sm font-semibold text-alarm-navy dark:text-white">Jesse Brillo</p>
+            <a href="tel:0274977208" class="block text-sm font-bold text-alarm-red hover:underline">027 4977 208</a>
+            <a href="mailto:jbelectronics@outlook.co.nz" class="block text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline">jbelectronics@outlook.co.nz</a>
           </div>
-          <div class="form-group"><label for="message">Job Details / Suburb *</label><textarea id="message" rows="4" class="form-control" placeholder="Tell us your suburb, lock/panel model, vehicle details, or preferred appointment day..." required></textarea></div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Prepare Booking Request</button>
-          <div id="formSuccess" class="alert-success"></div>
-          <p style="margin-top:14px; font-size:0.86rem; color:var(--gray-600); text-align:center;">Ready to send? <a id="mailtoFallback" href="mailto:info@alarmlock.co.nz" style="color:var(--red-primary); font-weight:800; text-decoration:underline;">Open in Email App</a></p>
-        </form>
-      </div>
-    </div>
-  </section>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4 style="font-size:1.3rem;">Alarm<span style="color:#E11D2E;">Lock</span> Total Security</h4>
-          <p>AlarmLock Security Services Limited (NZBN: 9429041774168). Trusted Auckland locksmiths and security specialists for 25+ years covering digital locks, key cutting, gate automation, alarms &amp; CCTV.</p>
-          <p><strong>Workshop:</strong> Unit 3, 19 Ormiston Road, East Tamaki, Auckland 2019<br>
-          <strong>Hours:</strong> Monday &ndash; Friday (By Appointment)</p>
-        </div>
-        <div>
-          <h4>Quick Navigation</h4>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="products.html">Products &amp; Quote Store</a></li>
-            <li><a href="about.html">About Us &amp; PSPLA</a></li>
-            <li><a href="contact.html">Contact &amp; Bookings</a></li>
-            <li><a href="print-a4-max.html">A4 Max Print Station</a></li>
-            <li><a href="flyer.html">Promotional Flyer</a></li>
-            <li><a href="battery-stickers.html">Battery Service Stickers</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Security Catalogue</h4>
-          <ul>
-            <li><a href="products.html?category=digital">Yale 3109 &amp; Digital Locks</a></li>
-            <li><a href="products.html?category=locks">Lockwood &amp; Deadbolts</a></li>
-            <li><a href="products.html?category=automotive">Automotive &amp; Transponder Keys</a></li>
-            <li><a href="products.html?category=gates">Gate Automation &amp; Remotes</a></li>
-            <li><a href="products.html?category=alarms">DSC &amp; Paradox Alarms (POA)</a></li>
-            <li><a href="products.html?category=cctv">Provision-ISR &amp; Uniview CCTV (POA)</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Direct Contacts</h4>
-          <p><strong>Freephone:</strong> <a href="tel:0800420420">0800 420 420</a></p>
-          <p><strong>Mobile:</strong> <a href="tel:021946115">021 946 115</a></p>
-          <p><strong>Office Landline:</strong> <a href="tel:092996007">09 299 6007</a></p>
-          <p><strong>Email:</strong> <a href="mailto:info@alarmlock.co.nz">info@alarmlock.co.nz</a></p>
-          <p style="margin-top:12px; font-size:0.85rem; border-top:1px solid rgba(255,255,255,0.16); padding-top:10px;">
-            <strong>Alarms &amp; CCTV (JB Electronics):</strong><br>
-            Jesse Brillo &mdash; <a href="tel:0274977208">027 4977 208</a><br>
-            <a href="mailto:jbelectronics@outlook.co.nz">jbelectronics@outlook.co.nz</a>
-          </p>
+          <!-- CRM Auto-Sync Info -->
+          <div class="bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <strong class="text-alarm-navy dark:text-white">CRM Auto-Sync:</strong> Every appointment submitted here writes directly to <code class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px]">alarmlock_crm_state_v3</code> with status <span class="font-semibold text-alarm-navy dark:text-white">new_job</span>.
+          </div>
+
+          <!-- OpenStreetMap Embed (from v19) -->
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-white dark:bg-slate-900">
+            <iframe title="AlarmLock East Tamaki Location Map" width="100%" height="220" style="border:0; display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=174.8895%2C-36.9685%2C174.9045%2C-36.9605&amp;layer=mapnik&amp;marker=-36.9645%2C174.8970"></iframe>
+          </div>
+        </aside>
+
+        <!-- Right Column: Book an Appointment Form -->
+        <div class="lg:col-span-8 space-y-6">
+          <form id="bookingForm" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+            <h2 class="text-xl font-bold text-alarm-navy dark:text-white">Book an Appointment</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Full Name <span class="text-alarm-red">*</span></label>
+                <input id="bName" name="name" type="text" required placeholder="e.g. Sarah Jenkins" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-alarm-navy dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-alarm-red/40 focus:border-alarm-red" />
+              </div>
+              <div>
+                <label for="bEmail" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email <span class="text-alarm-red">*</span></label>
+                <input id="bEmail" name="email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-alarm-navy dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-alarm-red/40 focus:border-alarm-red" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bPhone" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Phone Number <span class="text-alarm-red">*</span></label>
+                <input id="bPhone" name="phone" type="tel" required placeholder="021 000 0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-alarm-navy dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-alarm-red/40 focus:border-alarm-red" />
+              </div>
+              <div>
+                <label for="bAddress" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Address / Suburb <span class="text-alarm-red">*</span></label>
+                <input id="bAddress" name="address" type="text" required placeholder="e.g. 19 Ormiston Rd, East Tamaki" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-alarm-navy dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-alarm-red/40 focus:border-alarm-red" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bService" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Service / Product <span class="text-alarm-red">*</span></label>
+                <select id="bService" name="service" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-alarm-navy dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-alarm-red/40 focus:border-alarm-red">
+                  <option value="Alarm Servicing / Fault">Alarm Servicing / Fault</option>
+                  <option value="Locksmithing &amp; Rekeying">Locksmithing &amp; Rekeying</option>
+                  <option value="Yale 3109 Digital Mortice Door Lock">Yale 3109 Digital Mortice Door Lock</option>
+                  <option value="Smart Touchpad Digital Deadbolt">Smart Touchpad Digital Deadbolt</option>
+                  <option value="Heavy-Duty Commercial Push-Button Code Lock">Heavy-Duty Commercial Push-Button Code Lock</option>
+                  <option value="Lockwood 001 Double Cylinder Deadlatch">Lockwood 001 Double Cylinder Deadlatch</option>
+                  <option value="High-Security Double Cylinder Deadbolt">High-Security Double Cylinder Deadbolt</option>
+                  <option value="Restricted Master Key Euro Cylinder">Restricted Master Key Euro Cylinder</option>
+                  <option value="Automotive Transponder &amp; Remote Car Key">Automotive Transponder &amp; Remote Car Key</option>
+                  <option value="Garage Door &amp; Automatic Gate Remote">Garage Door &amp; Automatic Gate Remote</option>
+                  <option value="Lithium Remote &amp; Car Key Battery Pack (2-Pack)">Lithium Remote &amp; Car Key Battery Pack (2-Pack)</option>
+                  <option value="Automated Sliding Gate Motor Kit (600kg)">Automated Sliding Gate Motor Kit (600kg)</option>
+                  <option value="DSC PowerSeries Neo HS2016 Alarm Kit">DSC PowerSeries Neo HS2016 Alarm Kit (POA)</option>
+                  <option value="Paradox Spectra / Magellan Alarm Package">Paradox Spectra / Magellan Alarm Package (POA)</option>
+                  <option value="Hikvision AX Hybrid Pro">Hikvision AX Hybrid Pro (POA)</option>
+                  <option value="Provision-ISR 4K UHD CCTV System">Provision-ISR 4K UHD CCTV System (POA)</option>
+                  <option value="Uniview 4MP IP PoE Camera Package">Uniview 4MP IP PoE Camera Package (POA)</option>
+                  <option value="Workshop Appointment (East Tamaki)">Workshop Appointment (East Tamaki)</option>
+                  <option value="General Security Quote">General Security Quote</option>
+                </select>
+              </div>
+              <div>
+                <label for="bDate" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Preferred Date &amp; Time <span class="text-alarm-red">*</span></label>
+                <input id="bDate" name="preferredDate" type="datetime-local" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-alarm-navy dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-alarm-red/40 focus:border-alarm-red" />
+              </div>
+            </div>
+
+            <div>
+              <label for="bNotes" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Notes / Issue Description</label>
+              <textarea id="bNotes" name="notes" rows="3" placeholder="Tell us about the job, alarm model, door type, vehicle make/model/year, or gate issue..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-alarm-navy dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-alarm-red/40 focus:border-alarm-red"></textarea>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-alarm-red hover:bg-alarm-redDark text-white font-semibold text-sm shadow-sm transition-colors">
+                Submit Booking
+              </button>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Saves locally to CRM &amp; opens email summary</span>
+            </div>
+          </form>
+
+          <!-- Confirmation Card (Hidden until submit) -->
+          <div id="confirmationCard" class="hidden bg-white dark:bg-slate-900 border-2 border-emerald-500/70 rounded-2xl p-6 sm:p-7 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold text-alarm-navy dark:text-white">Appointment Booked</h3>
+              <span id="confirmRef" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-alarm-navy dark:text-white">AL-WEB-0000</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Saved to CRM (New Job)
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                Prepared for info@alarmlock.co.nz
+              </span>
+            </div>
+
+            <p id="confirmSummary" class="text-sm text-slate-600 dark:text-slate-300"></p>
+
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a id="mailtoBtn" href="mailto:info@alarmlock.co.nz" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-alarm-red hover:bg-alarm-redDark text-white font-semibold text-sm transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                Open Email to info@alarmlock.co.nz
+              </a>
+              <a id="jbMailtoBtn" href="mailto:jbelectronics@outlook.co.nz" class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-alarm-navy hover:bg-slate-800 text-white font-semibold text-sm transition-colors">
+                Email JB Electronics (Alarms/CCTV)
+              </a>
+              <button type="button" id="copyBookingBtn" onclick="copyLastBooking()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                Copy Summary
+              </button>
+              <button type="button" onclick="document.getElementById('confirmationCard').classList.add('hidden')" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                Dismiss
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Website Bookings (Only visible if >= 1 saved) -->
+          <div id="recentBookingsWrap" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Recent Website Bookings (Synced to CRM)</h3>
+              <span id="recentCount" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
+            </div>
+            <div id="recentBookingsList" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+          </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 AlarmLock Security Services Limited. All rights reserved.</span>
-        <span>East Tamaki &bull; Papakura &bull; Greater Auckland &bull; PSPLA Licensed</span>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1426] py-7">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <p>&copy; 2026 AlarmLock Security Services Limited (NZBN: 9429041774168) &bull; East Tamaki, Auckland</p>
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+          <a href="tel:0800420420" class="hover:text-alarm-red transition-colors font-medium">0800 420 420</a>
+          <a href="mailto:info@alarmlock.co.nz" class="hover:text-alarm-red transition-colors">info@alarmlock.co.nz</a>
+          <a href="https://www.alarmlock.co.nz" target="_blank" rel="noopener" class="hover:text-alarm-red transition-colors">www.alarmlock.co.nz</a>
+        </div>
+      </div>
+      <div class="border-t border-slate-100 dark:border-slate-800/80 pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-400 dark:text-slate-500">
+        <span>Unit 3, 19 Ormiston Road, East Tamaki, Auckland 2019 &bull; Mon&ndash;Fri (By Appointment) &bull; PSPLA Licensed</span>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="print-a4-max.html" class="hover:text-alarm-red transition-colors">Print Hub</a>
+          <a href="card.html" class="hover:text-alarm-red transition-colors">Digital Card</a>
+          <a href="flyer.html" class="hover:text-alarm-red transition-colors">A4 Flyer</a>
+          <a href="battery-stickers.html" class="hover:text-alarm-red transition-colors">Battery Stickers</a>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- Cart / Quote Drawer -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] hidden" onclick="closeCartDrawer()"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white dark:bg-[#0B1426] border-l border-slate-200 dark:border-slate-800 shadow-2xl translate-x-full transition-transform duration-200 flex flex-col" aria-label="Order and Quote Cart">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+      <div>
+        <h2 class="text-base font-bold text-alarm-navy dark:text-white">Order &amp; Quote Cart</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Supply Only, Installed, or POA Tailored Quote</p>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close cart">&times;</button>
+    </div>
+    <div id="cartItemsMount" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+    <div class="border-t border-slate-200 dark:border-slate-800 p-5 space-y-3 bg-slate-50 dark:bg-slate-900/60">
+      <div class="flex items-baseline justify-between text-sm">
+        <span class="font-medium text-slate-600 dark:text-slate-400">Estimated Total (excl. POA)</span>
+        <span id="cartTotalDisplay" class="text-lg font-extrabold text-alarm-navy dark:text-white">$0.00 NZD</span>
+      </div>
+      <p id="cartPoaNote" class="hidden text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-lg px-3 py-2">
+        Includes POA item(s). Final pricing confirmed after site review / JB Electronics quote.
+      </p>
+      <div class="grid grid-cols-1 gap-2">
+        <button type="button" id="checkoutCartBtn" onclick="submitCartToCrm()" class="w-full py-2.5 rounded-xl bg-alarm-red hover:bg-alarm-redDark text-white text-sm font-semibold transition-colors">
+          Save Quote to CRM &amp; Email Order
+        </button>
+        <div class="flex gap-2">
+          <button type="button" id="copyCartBtn" onclick="copyCartSummary()" class="flex-1 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 transition-colors">Copy Summary</button>
+          <button type="button" onclick="clearCart()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-500 hover:text-alarm-red hover:border-alarm-red transition-colors">Clear</button>
+        </div>
+      </div>
+      <div id="cartCheckoutFeedback" class="hidden text-xs rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 p-3 space-y-2"></div>
+    </div>
+  </aside>
+
+  <!-- Product Specs Quick-View Modal -->
+  <div id="productModalOverlay" class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-[2px] hidden items-center justify-center p-4" onclick="if(event.target===this) closeProductModal()">
+    <div id="productModalCard" class="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
   <script src="products-data.js"></script>
   <script src="script.js"></script>
   <script src="security-bot.js"></script>

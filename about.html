@@ -1,204 +1,321 @@
 <!DOCTYPE html>
-<html lang="en-NZ">
+<html lang="en-NZ" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us, PSPLA Compliance &amp; Security Checklist | AlarmLock Total Security</title>
-  <meta name="description" content="25+ years serving Auckland from East Tamaki and Papakura. View AlarmLock Security Services Limited PSPLA compliance details and complete our property security checklist." />
+  <title>About Us & PSPLA Compliance | AlarmLock NZ</title>
+  <meta name="description" content="25+ years serving Auckland from East Tamaki. View AlarmLock Security Services Limited PSPLA compliance details, supported brands, service areas, and security checklist." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            alarm: {
+              red: '#D91E2A',
+              redDark: '#B31520',
+              navy: '#0B1426',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <span>Auckland Locksmiths &amp; Total Security &mdash; 25+ Years Experience</span>
-      <div class="top-bar-links">
-        <a href="tel:0800420420">Freephone: 0800 420 420</a>
-        <a href="tel:021946115">Mobile: 021 946 115</a>
-        <a href="tel:092996007">Office: 09 299 6007</a>
-        <a href="mailto:info@alarmlock.co.nz">info@alarmlock.co.nz</a>
+<body data-mode="standalone" data-page="about" class="bg-slate-50 text-alarm-navy dark:bg-[#0B1120] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0B1426]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-4">
+      <!-- Brand Logo (Inline SVG) -->
+      <a href="index.html" class="flex items-center shrink-0 focus:outline-none" aria-label="AlarmLock Home">
+        <span class="inline-flex items-center bg-white rounded-md px-2 py-1 border border-slate-100 dark:border-slate-700/60">
+          <svg viewBox="0 0 225 56" class="h-8 sm:h-9 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alarmlock Total Security">
+          <!-- Bold Red "Alarm" -->
+          <text x="4" y="34" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="31" fill="#D91E2A" letter-spacing="-0.8">Alarm</text>
+          <!-- Black Italic "lock" -->
+          <text x="98" y="34" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="33" fill="#0B1426" letter-spacing="-0.5">lock</text>
+          <!-- Red Horizontal Bar -->
+          <rect x="4" y="39" width="214" height="3.2" rx="1.6" fill="#D91E2A" />
+          <!-- Black Italic "Total Security" -->
+          <text x="111" y="53" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-style="italic" font-weight="700" font-size="11.5" fill="#0B1426" letter-spacing="2.1">TOTAL SECURITY</text>
+        </svg>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation (EXACTLY 4 page links) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Primary Navigation">
+        <a href="index.html" data-nav="home" class="nav-link text-slate-600 dark:text-slate-300 hover:text-alarm-navy dark:hover:text-white">Home</a>
+        <a href="products.html" data-nav="product" class="nav-link text-slate-600 dark:text-slate-300 hover:text-alarm-navy dark:hover:text-white">Product</a>
+        <a href="about.html" data-nav="about" class="nav-link active text-alarm-navy dark:text-white hover:text-alarm-red dark:hover:text-alarm-red">About Us</a>
+        <a href="contact.html" data-nav="contact" class="nav-link text-slate-600 dark:text-slate-300 hover:text-alarm-navy dark:hover:text-white">Contact</a>
+      </nav>
+
+      <!-- Right Actions: Cart + Theme Toggle + Book an Appointment -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button type="button" id="openCartBtn" onclick="openCartDrawer()" class="relative p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Open Order and Quote Cart" title="Order &amp; Quote Cart">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-alarm-red text-white text-[10px] font-bold flex items-center justify-center leading-none">0</span>
+        </button>
+
+        <button type="button" id="themeToggle" onclick="toggleTheme()" class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle light and dark mode" title="Toggle theme">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="contact.html" class="inline-flex items-center justify-center rounded-lg bg-alarm-red hover:bg-alarm-redDark text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 transition-colors shadow-sm whitespace-nowrap">Book an Appointment</a>
+
+        <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200" aria-label="Toggle menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
       </div>
     </div>
-  </div>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand" aria-label="AlarmLock Total Security Home">
-        <img src="assets/alarmlock-logo.svg" alt="AlarmLock Total Security" class="brand-logo-img" />
-      </a>
-      <div class="nav-right">
-        <ul class="nav-menu" id="navMenu">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="products.html" class="nav-link">Products</a></li>
-          <li><a href="about.html" class="nav-link active">About &amp; PSPLA</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-          <li><a href="print-a4-max.html" class="nav-link">Print Hub</a></li>
-        </ul>
-        <button type="button" class="cart-nav-btn" id="openCartBtn" aria-label="Open Order and Quote Cart">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-          <span>Cart</span>
-          <span class="cart-badge">0</span>
-        </button>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1426] px-4 py-3 space-y-1">
+      <a href="index.html" data-nav="home" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+      <a href="products.html" data-nav="product" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Product</a>
+      <a href="about.html" data-nav="about" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-alarm-navy dark:text-white bg-slate-100/70 dark:bg-slate-800/70">About Us</a>
+      <a href="contact.html" data-nav="contact" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
     </div>
   </header>
 
-  <section class="page-header">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>About &amp; PSPLA</span></div>
-      <h1>About AlarmLock &amp; PSPLA Compliance</h1>
-      <p>Over 25 years of dedicated locksmithing, access control, and security workmanship across East Tamaki, Papakura, and Greater Auckland.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container grid-2" style="align-items:start;">
-      <div>
-        <span style="color:var(--red-primary); font-weight:800; font-size:0.84rem; text-transform:uppercase; letter-spacing:0.08em;">Our Story &amp; Standards</span>
-        <h2 style="font-size:2rem; color:var(--navy-slate); margin:10px 0 16px;">25+ Years Keeping Auckland Properties Secure</h2>
-        <div class="about-photo-card">
-          <img src="assets/images/about-workshop.svg" alt="AlarmLock East Tamaki Workshop and Auckland Mobile Service Van" />
-          <div class="about-photo-caption">
-            <span>Unit 3, 19 Ormiston Road, East Tamaki 2019</span>
-            <span style="color:var(--red-primary); font-weight:800;">Workshop &amp; Mobile Fleet</span>
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- PAGE 3: ABOUT US -->
+    <section id="page-about" class="page-view active">
+      <div class="space-y-10">
+        <!-- Story & Workshop Image -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <h1 class="text-3xl font-extrabold tracking-tight text-alarm-navy dark:text-white">About Us</h1>
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>AlarmLock Security Services Limited</strong> has protected Auckland homes and commercial sites for over <strong>25 years</strong>. Based in East Tamaki, we deliver straightforward, dependable security solutions &mdash; from intruder alarms and smart locks to Lockwood deadlatches, transponder car keys, and automatic gate repairs.
+            </p>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              Operating from <strong>Unit 3, 19 Ormiston Road, East Tamaki, Auckland 2019</strong> (Mon&ndash;Fri by appointment) with mobile vans covering Papakura and Greater Auckland, we focus on clean installation, clear pricing, and lasting workmanship.
+            </p>
+            <div class="pt-1 flex flex-wrap gap-3">
+              <button type="button" onclick="openBooking()" class="px-5 py-2.5 rounded-xl bg-alarm-red hover:bg-alarm-redDark text-white font-semibold text-sm transition-colors">Book an Appointment</button>
+              <a href="tel:0800420420" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-alarm-navy dark:text-white font-semibold text-sm hover:border-alarm-red transition-colors">Call 0800 420 420</a>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+              <div class="aspect-[16/10] bg-alarm-navy">
+                <img src="assets/images/about-workshop.svg" alt="AlarmLock East Tamaki Workshop and Auckland Mobile Service Van" class="w-full h-full object-cover" />
+              </div>
+              <div class="px-4 py-3 flex items-center justify-between text-xs border-t border-slate-200 dark:border-slate-800">
+                <span class="text-slate-600 dark:text-slate-400 font-medium">Unit 3, 19 Ormiston Rd, East Tamaki</span>
+                <span class="text-alarm-red font-bold">Workshop &amp; Mobile Fleet</span>
+              </div>
+            </div>
           </div>
         </div>
-        <p style="color:var(--gray-600); margin-bottom:14px;">Operating in Auckland for over 25 years, <strong>AlarmLock Security Services Limited</strong> provides transparent pricing and dependable workmanship across residential lockouts, Yale digital lock upgrades, Lockwood hardware, master key systems, transponder car keys, and gate automation.</p>
-        <p style="color:var(--gray-600); margin-bottom:20px;">From our workshop at <strong>Unit 3, 19 Ormiston Road, East Tamaki, Auckland 2019</strong> and mobile vans covering Papakura and Auckland-wide, we combine precision key-cutting machinery with trade-grade security solutions.</p>
-        <div class="card" style="background-color:var(--red-light); border-color:var(--red-border);">
-          <h3 style="margin-top:0; color:var(--red-primary);">Why Choose AlarmLock?</h3>
-          <ul class="feature-list" style="grid-template-columns:1fr; margin:10px 0 0;">
-            <li>25+ years proven Auckland locksmithing &amp; security track record</li>
-            <li>Workshop appointments &amp; mobile onsite dispatch across Auckland</li>
-            <li>Quality hardware from Yale, Lockwood, DSC, Paradox, Provision-ISR &amp; Uniview</li>
-            <li>Direct specialist partner routing for Alarms &amp; CCTV (JB Electronics)</li>
-          </ul>
-        </div>
-      </div>
 
-      <div class="checklist-box" id="checklist">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-          <h3 style="font-size:1.35rem; color:var(--navy-slate);">Home &amp; Business Security Checklist</h3>
-          <span id="securityScore" class="status-pill">0 of 6 Completed</span>
-        </div>
-        <p style="color:var(--gray-600); font-size:0.93rem; margin-bottom:14px;">Tick off each protection point to spot quick upgrades for your property:</p>
-        <label class="checklist-item"><input type="checkbox" class="sec-check" /><span><strong>Deadbolts Fitted on All Exterior Doors:</strong> Solid-core doors have hardened deadbolts or Lockwood deadlatches installed.</span></label>
-        <label class="checklist-item"><input type="checkbox" class="sec-check" /><span><strong>Locks Rekeyed After Moving In:</strong> Previous owners, tenants, or contractors no longer hold working keys.</span></label>
-        <label class="checklist-item"><input type="checkbox" class="sec-check" /><span><strong>Window &amp; Sliding Door Security:</strong> Ground-floor windows and ranch sliders have key-operated stays or patio bolts.</span></label>
-        <label class="checklist-item"><input type="checkbox" class="sec-check" /><span><strong>Keyless / Controlled Entry Upgraded:</strong> High-traffic doors use a Yale 3109 digital lock or restricted key profile.</span></label>
-        <label class="checklist-item"><input type="checkbox" class="sec-check" /><span><strong>Spare Car Key &amp; Gate Remote Tested:</strong> Backup transponder key &amp; fresh lithium remote batteries are on hand.</span></label>
-        <label class="checklist-item"><input type="checkbox" class="sec-check" /><span><strong>Alarm &amp; CCTV Serviced:</strong> Electronic detection and backup battery are tested (JB Electronics: 027 4977 208).</span></label>
-        <div style="margin-top:20px; display:flex; flex-direction:column; gap:10px;">
-          <a href="contact.html?service=Security%20Audit%20%26%20Lock%20Upgrade" class="btn btn-primary" style="width:100%;">Book a Lock &amp; Security Upgrade</a>
-          <a href="battery-stickers.html" class="btn btn-outline btn-sm" style="width:100%;">Technician Tool: Battery Service Stickers</a>
-        </div>
-      </div>
-    </div>
-  </section>
+        <!-- Supported Brands + Service Areas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <h2 class="text-lg font-bold text-alarm-navy dark:text-white">Supported Brands</h2>
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Systems and hardware we regularly install, upgrade, and service:</p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-alarm-navy dark:text-slate-100 font-semibold text-sm">DSC</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-alarm-navy dark:text-slate-100 font-semibold text-sm">Paradox</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-alarm-navy dark:text-slate-100 font-semibold text-sm">Arrowhead</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-alarm-navy dark:text-slate-100 font-semibold text-sm">Hikvision</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-alarm-navy dark:text-slate-100 font-semibold text-sm">Yale</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-alarm-navy dark:text-slate-100 font-semibold text-sm">Lockwood</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-alarm-navy dark:text-slate-100 font-semibold text-sm">Provision-ISR</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-alarm-navy dark:text-slate-100 font-semibold text-sm">Uniview</span>
+            </div>
+          </div>
 
-  <section class="section section-alt" id="pspla">
-    <div class="container">
-      <div class="pspla-card">
-        <span style="color:#FCA5A5; font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em;">New Zealand Regulatory Compliance</span>
-        <h3 style="margin-top:6px;">PSPLA Licensing &amp; Industry Qualifications</h3>
-        <p>Under New Zealand&rsquo;s <em>Private Security Personnel and Private Investigators Act 2010</em>, property security, locksmithing, alarm, and CCTV services must operate under compliant licensing and Certificates of Approval (COA). Always verify your security provider on the official Ministry of Justice PSPLA public register before granting property access.</p>
-        <div class="pspla-grid">
-          <div class="pspla-meta">
-            <small>Registered Legal Entity</small>
-            <strong>AlarmLock Security Services Limited</strong>
-          </div>
-          <div class="pspla-meta">
-            <small>New Zealand Business Number (NZBN)</small>
-            <strong>9429041774168</strong>
-          </div>
-          <div class="pspla-meta">
-            <small>PSPLA Licence / COA</small>
-            <strong id="psplaLicenceDisplay">Verify via Ministry of Justice Register</strong>
-          </div>
-          <div class="pspla-meta">
-            <small>Director &amp; Primary Contact</small>
-            <strong>Mel Garcia &bull; 021 946 115</strong>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <h2 class="text-lg font-bold text-alarm-navy dark:text-white">Service Areas</h2>
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Mobile technicians covering South, East, and Central Auckland:</p>
+            <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-alarm-red"></span>East Tamaki</div>
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-alarm-red"></span>Manukau</div>
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-alarm-red"></span>Mount Wellington</div>
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-alarm-red"></span>Papakura</div>
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-alarm-red"></span>Takanini</div>
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-alarm-red"></span>Central Auckland</div>
+            </div>
           </div>
         </div>
-        <p style="margin-top:14px; font-size:0.84rem; color:rgba(255,255,255,0.75);">Public Register Verification: <a href="https://www.justice.govt.nz/tribunals/licences-certificates/pspla/" target="_blank" rel="noopener" style="color:#93C5FD; text-decoration:underline; font-weight:700;">Ministry of Justice &mdash; PSPLA Register &rarr;</a> &nbsp;|&nbsp; Office Line: <a href="tel:092996007" style="color:#FFFFFF; font-weight:700;">09 299 6007</a></p>
-      </div>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-header"><span class="eyebrow">Client Confidence</span><h2>Trusted by Auckland Homeowners &amp; Businesses</h2></div>
-      <div class="grid-3">
-        <div class="card"><p style="font-style:italic; color:var(--navy-slate);">&ldquo;Fast, tidy installation of our new Yale digital lock in East Tamaki. Walked us through setting up family PIN codes and tags.&rdquo;</p><strong style="color:var(--red-primary);">&mdash; Residential Client, East Tamaki</strong></div>
-        <div class="card"><p style="font-style:italic; color:var(--navy-slate);">&ldquo;Sorted a tricky transponder car key and replacement garage remote on the spot when other places couldn&rsquo;t match the blank.&rdquo;</p><strong style="color:var(--red-primary);">&mdash; Automotive Customer, Papakura</strong></div>
-        <div class="card"><p style="font-style:italic; color:var(--navy-slate);">&ldquo;AlarmLock rekeyed our entire commercial premises and delivered a clean restricted master key system on schedule and within budget.&rdquo;</p><strong style="color:var(--red-primary);">&mdash; Commercial Property Manager, Auckland</strong></div>
-      </div>
-      <div class="notice-banner" style="margin-top:36px;">
-        <h4>Alarms &amp; Camera Division &mdash; JB Electronics</h4>
-        <p style="color:var(--navy-slate);">For burglar alarms (DSC &amp; Paradox) and CCTV systems (Provision-ISR &amp; Uniview), contact <strong>Jesse Brillo at JB Electronics</strong> on <a href="tel:0274977208" style="color:var(--red-primary); font-weight:800;">027 4977 208</a> or <a href="mailto:jbelectronics@outlook.co.nz" style="color:var(--blue-accent); font-weight:700; text-decoration:underline;">jbelectronics@outlook.co.nz</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4 style="font-size:1.3rem;">Alarm<span style="color:#E11D2E;">Lock</span> Total Security</h4>
-          <p>AlarmLock Security Services Limited (NZBN: 9429041774168). Trusted Auckland locksmiths and security specialists for 25+ years covering digital locks, key cutting, gate automation, alarms &amp; CCTV.</p>
-          <p><strong>Workshop:</strong> Unit 3, 19 Ormiston Road, East Tamaki, Auckland 2019<br>
-          <strong>Hours:</strong> Monday &ndash; Friday (By Appointment)</p>
-        </div>
-        <div>
-          <h4>Quick Navigation</h4>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="products.html">Products &amp; Quote Store</a></li>
-            <li><a href="about.html">About Us &amp; PSPLA</a></li>
-            <li><a href="contact.html">Contact &amp; Bookings</a></li>
-            <li><a href="print-a4-max.html">A4 Max Print Station</a></li>
-            <li><a href="flyer.html">Promotional Flyer</a></li>
-            <li><a href="battery-stickers.html">Battery Service Stickers</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Security Catalogue</h4>
-          <ul>
-            <li><a href="products.html?category=digital">Yale 3109 &amp; Digital Locks</a></li>
-            <li><a href="products.html?category=locks">Lockwood &amp; Deadbolts</a></li>
-            <li><a href="products.html?category=automotive">Automotive &amp; Transponder Keys</a></li>
-            <li><a href="products.html?category=gates">Gate Automation &amp; Remotes</a></li>
-            <li><a href="products.html?category=alarms">DSC &amp; Paradox Alarms (POA)</a></li>
-            <li><a href="products.html?category=cctv">Provision-ISR &amp; Uniview CCTV (POA)</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Direct Contacts</h4>
-          <p><strong>Freephone:</strong> <a href="tel:0800420420">0800 420 420</a></p>
-          <p><strong>Mobile:</strong> <a href="tel:021946115">021 946 115</a></p>
-          <p><strong>Office Landline:</strong> <a href="tel:092996007">09 299 6007</a></p>
-          <p><strong>Email:</strong> <a href="mailto:info@alarmlock.co.nz">info@alarmlock.co.nz</a></p>
-          <p style="margin-top:12px; font-size:0.85rem; border-top:1px solid rgba(255,255,255,0.16); padding-top:10px;">
-            <strong>Alarms &amp; CCTV (JB Electronics):</strong><br>
-            Jesse Brillo &mdash; <a href="tel:0274977208">027 4977 208</a><br>
-            <a href="mailto:jbelectronics@outlook.co.nz">jbelectronics@outlook.co.nz</a>
+        <!-- PSPLA Licensing & Compliance Card (from v19) -->
+        <div id="pspla" class="rounded-2xl bg-alarm-navy text-white border border-slate-800 p-6 sm:p-8 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-red-300">New Zealand Regulatory Compliance</span>
+          <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold">PSPLA Licensing &amp; Industry Qualifications</h2>
+          <p class="mt-2 text-sm text-slate-300 max-w-3xl leading-relaxed">
+            Under New Zealand&rsquo;s <em>Private Security Personnel and Private Investigators Act 2010</em>, property security, locksmithing, alarm, and CCTV services must operate under compliant licensing and Certificates of Approval (COA). Always verify your provider on the official Ministry of Justice PSPLA public register.
+          </p>
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+              <small class="block text-[11px] uppercase tracking-wider text-slate-400">Registered Legal Entity</small>
+              <strong class="block text-sm mt-1">AlarmLock Security Services Limited</strong>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+              <small class="block text-[11px] uppercase tracking-wider text-slate-400">NZBN</small>
+              <strong class="block text-sm mt-1 font-mono">9429041774168</strong>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+              <small class="block text-[11px] uppercase tracking-wider text-slate-400">PSPLA Licence / COA</small>
+              <strong id="psplaLicenceDisplay" class="block text-sm mt-1">Verify via Ministry of Justice Register</strong>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+              <small class="block text-[11px] uppercase tracking-wider text-slate-400">Director &amp; Primary Contact</small>
+              <strong class="block text-sm mt-1">Mel Garcia &bull; 021 946 115</strong>
+            </div>
+          </div>
+          <p class="mt-4 text-xs sm:text-sm text-slate-300">
+            Public Register: <a href="https://www.justice.govt.nz/tribunals/licences-certificates/pspla/" target="_blank" rel="noopener" class="text-blue-300 font-semibold underline hover:text-white">Ministry of Justice &mdash; PSPLA Register &rarr;</a>
+            &nbsp;&bull;&nbsp; Office Line: <a href="tel:092996007" class="font-bold text-white hover:underline">09 299 6007</a>
           </p>
         </div>
+
+        <!-- Interactive 6-Point Property Security Checklist (from v19) -->
+        <div id="checklist" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-xl font-bold text-alarm-navy dark:text-white">Home &amp; Business Security Checklist</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Tick off each protection point to spot quick upgrades for your property.</p>
+            </div>
+            <span id="securityScore" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-red-50 dark:bg-red-950/60 text-alarm-red border border-red-200 dark:border-red-900/60">0 of 6 Completed</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-alarm-red/50 cursor-pointer transition-colors text-sm text-slate-700 dark:text-slate-300">
+              <input type="checkbox" class="sec-check mt-0.5 w-4 h-4 accent-[#D91E2A] shrink-0" />
+              <span><strong class="text-alarm-navy dark:text-white">Deadbolts on Exterior Doors:</strong> Solid-core doors have hardened deadbolts or Lockwood deadlatches fitted.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-alarm-red/50 cursor-pointer transition-colors text-sm text-slate-700 dark:text-slate-300">
+              <input type="checkbox" class="sec-check mt-0.5 w-4 h-4 accent-[#D91E2A] shrink-0" />
+              <span><strong class="text-alarm-navy dark:text-white">Locks Rekeyed After Move-In:</strong> Previous owners, tenants, or contractors no longer hold working keys.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-alarm-red/50 cursor-pointer transition-colors text-sm text-slate-700 dark:text-slate-300">
+              <input type="checkbox" class="sec-check mt-0.5 w-4 h-4 accent-[#D91E2A] shrink-0" />
+              <span><strong class="text-alarm-navy dark:text-white">Window &amp; Sliding Door Security:</strong> Ground-floor windows and ranch sliders have key-operated stays or patio bolts.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-alarm-red/50 cursor-pointer transition-colors text-sm text-slate-700 dark:text-slate-300">
+              <input type="checkbox" class="sec-check mt-0.5 w-4 h-4 accent-[#D91E2A] shrink-0" />
+              <span><strong class="text-alarm-navy dark:text-white">Keyless / Restricted Entry:</strong> High-traffic doors use a Yale 3109 digital lock or restricted key profile.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-alarm-red/50 cursor-pointer transition-colors text-sm text-slate-700 dark:text-slate-300">
+              <input type="checkbox" class="sec-check mt-0.5 w-4 h-4 accent-[#D91E2A] shrink-0" />
+              <span><strong class="text-alarm-navy dark:text-white">Spare Car Key &amp; Gate Remote Tested:</strong> Backup transponder key &amp; fresh lithium remote batteries are on hand.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-alarm-red/50 cursor-pointer transition-colors text-sm text-slate-700 dark:text-slate-300">
+              <input type="checkbox" class="sec-check mt-0.5 w-4 h-4 accent-[#D91E2A] shrink-0" />
+              <span><strong class="text-alarm-navy dark:text-white">Alarm &amp; CCTV Serviced:</strong> Electronic detection and backup battery tested (JB Electronics: 027 4977 208).</span>
+            </label>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <button type="button" onclick="openBooking('General Security Quote')" class="px-5 py-2.5 rounded-xl bg-alarm-red hover:bg-alarm-redDark text-white font-semibold text-sm transition-colors">Book a Lock &amp; Security Upgrade</button>
+            <a href="battery-stickers.html" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-alarm-red font-semibold text-sm transition-colors">Technician Tool: Battery Service Stickers</a>
+          </div>
+        </div>
+
+        <!-- Client Testimonials (from v19) -->
+        <div>
+          <h2 class="text-xl font-bold text-alarm-navy dark:text-white mb-4">Trusted by Auckland Homeowners &amp; Businesses</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <blockquote class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+              <p class="text-sm text-slate-700 dark:text-slate-300 italic leading-relaxed">&ldquo;Fast, tidy installation of our new Yale digital lock in East Tamaki. Walked us through setting up family PIN codes and tags.&rdquo;</p>
+              <footer class="text-xs font-bold text-alarm-red">&mdash; Residential Client, East Tamaki</footer>
+            </blockquote>
+            <blockquote class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+              <p class="text-sm text-slate-700 dark:text-slate-300 italic leading-relaxed">&ldquo;Sorted a tricky transponder car key and replacement garage remote on the spot when other places couldn&rsquo;t match the blank.&rdquo;</p>
+              <footer class="text-xs font-bold text-alarm-red">&mdash; Automotive Customer, Papakura</footer>
+            </blockquote>
+            <blockquote class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+              <p class="text-sm text-slate-700 dark:text-slate-300 italic leading-relaxed">&ldquo;AlarmLock rekeyed our entire commercial premises and delivered a clean restricted master key system on schedule and within budget.&rdquo;</p>
+              <footer class="text-xs font-bold text-alarm-red">&mdash; Commercial Property Manager, Auckland</footer>
+            </blockquote>
+          </div>
+        </div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 AlarmLock Security Services Limited. All rights reserved.</span>
-        <span>East Tamaki &bull; Papakura &bull; Greater Auckland &bull; PSPLA Licensed</span>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1426] py-7">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <p>&copy; 2026 AlarmLock Security Services Limited (NZBN: 9429041774168) &bull; East Tamaki, Auckland</p>
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+          <a href="tel:0800420420" class="hover:text-alarm-red transition-colors font-medium">0800 420 420</a>
+          <a href="mailto:info@alarmlock.co.nz" class="hover:text-alarm-red transition-colors">info@alarmlock.co.nz</a>
+          <a href="https://www.alarmlock.co.nz" target="_blank" rel="noopener" class="hover:text-alarm-red transition-colors">www.alarmlock.co.nz</a>
+        </div>
+      </div>
+      <div class="border-t border-slate-100 dark:border-slate-800/80 pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-400 dark:text-slate-500">
+        <span>Unit 3, 19 Ormiston Road, East Tamaki, Auckland 2019 &bull; Mon&ndash;Fri (By Appointment) &bull; PSPLA Licensed</span>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="print-a4-max.html" class="hover:text-alarm-red transition-colors">Print Hub</a>
+          <a href="card.html" class="hover:text-alarm-red transition-colors">Digital Card</a>
+          <a href="flyer.html" class="hover:text-alarm-red transition-colors">A4 Flyer</a>
+          <a href="battery-stickers.html" class="hover:text-alarm-red transition-colors">Battery Stickers</a>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- Cart / Quote Drawer -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] hidden" onclick="closeCartDrawer()"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white dark:bg-[#0B1426] border-l border-slate-200 dark:border-slate-800 shadow-2xl translate-x-full transition-transform duration-200 flex flex-col" aria-label="Order and Quote Cart">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+      <div>
+        <h2 class="text-base font-bold text-alarm-navy dark:text-white">Order &amp; Quote Cart</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Supply Only, Installed, or POA Tailored Quote</p>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close cart">&times;</button>
+    </div>
+    <div id="cartItemsMount" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+    <div class="border-t border-slate-200 dark:border-slate-800 p-5 space-y-3 bg-slate-50 dark:bg-slate-900/60">
+      <div class="flex items-baseline justify-between text-sm">
+        <span class="font-medium text-slate-600 dark:text-slate-400">Estimated Total (excl. POA)</span>
+        <span id="cartTotalDisplay" class="text-lg font-extrabold text-alarm-navy dark:text-white">$0.00 NZD</span>
+      </div>
+      <p id="cartPoaNote" class="hidden text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-lg px-3 py-2">
+        Includes POA item(s). Final pricing confirmed after site review / JB Electronics quote.
+      </p>
+      <div class="grid grid-cols-1 gap-2">
+        <button type="button" id="checkoutCartBtn" onclick="submitCartToCrm()" class="w-full py-2.5 rounded-xl bg-alarm-red hover:bg-alarm-redDark text-white text-sm font-semibold transition-colors">
+          Save Quote to CRM &amp; Email Order
+        </button>
+        <div class="flex gap-2">
+          <button type="button" id="copyCartBtn" onclick="copyCartSummary()" class="flex-1 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 transition-colors">Copy Summary</button>
+          <button type="button" onclick="clearCart()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-500 hover:text-alarm-red hover:border-alarm-red transition-colors">Clear</button>
+        </div>
+      </div>
+      <div id="cartCheckoutFeedback" class="hidden text-xs rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 p-3 space-y-2"></div>
+    </div>
+  </aside>
+
+  <!-- Product Specs Quick-View Modal -->
+  <div id="productModalOverlay" class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-[2px] hidden items-center justify-center p-4" onclick="if(event.target===this) closeProductModal()">
+    <div id="productModalCard" class="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
   <script src="products-data.js"></script>
   <script src="script.js"></script>
   <script src="security-bot.js"></script>
