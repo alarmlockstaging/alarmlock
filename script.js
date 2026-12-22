@@ -1,4 +1,4 @@
-// AlarmLock NZ v24 — Unified SPA, Storefront Cart, Quick-View, Checklist & CRM Booking Sync
+// AlarmLock NZ v25 — Unified SPA, Storefront Cart, Quick-View, Checklist & CRM Booking Sync
 const CRM_STORAGE_KEY = 'alarmlock_crm_state_v3';
 const CART_STORAGE_KEY = 'alarmlock_nz_cart_v1';
 const THEME_STORAGE_KEY = 'alarmlock_site_theme';
