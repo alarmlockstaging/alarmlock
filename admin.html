@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en-NZ" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Catalogue &amp; CRM Tools | AlarmLock NZ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            alarm: {
+              red: '#D91E2A',
+              redDark: '#B31520',
+              navy: '#0B1426',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-50 text-alarm-navy dark:bg-[#0B1120] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Passcode Lock Gate -->
+  <div id="adminLockScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-100 dark:bg-[#0B1120] p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-7 shadow-xl space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <span class="inline-flex items-center bg-white rounded-md px-2 py-1 border border-slate-200">
+          <img src="assets/alarmlock-wordmark.svg" alt="AlarmLock Total Security" class="h-8 w-auto" />
+        </span>
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-950/60 text-alarm-red border border-red-200 dark:border-red-900">Hidden Admin</span>
+      </div>
+      <div>
+        <h1 class="text-xl font-extrabold text-alarm-navy dark:text-white">Catalogue &amp; CRM Utility</h1>
+        <p class="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Enter the local passcode to edit products, upload photos, preview changes, and export <code class="font-mono px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">products-data.js</code>.
+        </p>
+      </div>
+      <form id="unlockForm" class="space-y-3">
+        <div>
+          <label for="adminPassInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Passcode</label>
+          <input id="adminPassInput" type="password" autocomplete="current-password" placeholder="Enter passcode" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-alarm-red/40 focus:border-alarm-red" />
+        </div>
+        <p id="unlockErr" class="hidden text-xs font-semibold text-alarm-red">Incorrect passcode. Try again.</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-alarm-red hover:bg-alarm-redDark text-white font-semibold text-sm transition-colors">Unlock Admin Panel</button>
+      </form>
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+        <strong>Static hosting notice:</strong> This client-side passcode only keeps casual visitors out on GitHub Pages — do not store private customer records here. Use real authentication (e.g. Cloudflare Access or Supabase Auth) if strict access control is required.
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0B1426]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="index.html" class="inline-flex items-center bg-white rounded-md px-2 py-1 border border-slate-100 dark:border-slate-700/60 shrink-0" title="Back to storefront">
+          <img src="assets/alarmlock-wordmark.svg" alt="AlarmLock Total Security" class="h-7 w-auto" />
+        </a>
+        <div class="hidden sm:block truncate">
+          <span class="text-sm font-extrabold text-alarm-navy dark:text-white">Admin Studio</span>
+          <span class="ml-2 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">v26 &bull; noindex</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="overrideBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+          Live Preview Active
+        </span>
+        <button type="button" id="adminThemeBtn" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle theme" title="Toggle Light/Dark mode">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+        <a href="products.html" class="hidden md:inline-flex px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-alarm-red transition-colors">Preview Site</a>
+        <button type="button" id="lockAdminBtn" class="px-3 py-2 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold hover:bg-alarm-red transition-colors">Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2" role="tablist">
+        <button type="button" data-tab="catalogue" class="adm-tab px-4 py-2 rounded-xl text-sm font-semibold bg-alarm-navy text-white dark:bg-alarm-red transition-colors">Products Catalogue</button>
+        <button type="button" data-tab="crm" class="adm-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-colors">CRM Bookings &amp; Cart</button>
+        <button type="button" data-tab="tools" class="adm-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-colors">Print Suite &amp; Links</button>
+      </div>
+      <p id="storageMeter" class="text-xs text-slate-500 dark:text-slate-400">Storage: checking&hellip;</p>
+    </div>
+
+    <!-- TAB 1: PRODUCTS CATALOGUE -->
+    <section id="tab-catalogue" class="adm-panel space-y-5">
+      <!-- Action Bar -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="addProductBtn" class="px-4 py-2 rounded-xl bg-alarm-red hover:bg-alarm-redDark text-white text-xs sm:text-sm font-semibold transition-colors">+ Add Product</button>
+          <button type="button" id="saveOverrideBtn" class="px-4 py-2 rounded-xl bg-alarm-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors">Save Live Preview</button>
+          <button type="button" id="downloadJsBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-colors">Download products-data.js</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="exportJsonBtn" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Export JSON</button>
+          <label class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            Import JSON
+            <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+          </label>
+          <button type="button" id="resetDefaultBtn" class="px-3 py-2 rounded-xl border border-red-200 dark:border-red-900 text-xs font-semibold text-alarm-red hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">Reset Default</button>
+        </div>
+      </div>
+
+      <!-- How to Publish Notice -->
+      <div class="rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 px-4 py-3 text-xs text-blue-900 dark:text-blue-200 leading-relaxed">
+        <strong>How publishing works:</strong> <em>Save Live Preview</em> updates <code class="font-mono px-1 rounded bg-white/70 dark:bg-slate-900/60">alarmlock_nz_products_override_v1</code> inside this browser only so you can preview edits immediately on <strong>Home</strong> and <strong>Products</strong>. To make changes live for every visitor on GitHub Pages, click <strong>Download products-data.js</strong> and replace the file in your repository root.
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Product List -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Catalogue (<span id="prodCount">0</span>)</h2>
+            <input id="admSearch" type="search" placeholder="Search&hellip;" class="w-40 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:border-alarm-red" />
+          </div>
+          <div id="admProductList" class="divide-y divide-slate-100 dark:divide-slate-800 max-h-[65vh] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Product Editor Form -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <h2 id="editorHeading" class="text-lg font-extrabold text-alarm-navy dark:text-white">Edit Product</h2>
+            <button type="button" id="deleteProdBtn" class="px-3 py-1.5 rounded-lg border border-red-200 dark:border-red-900 text-xs font-semibold text-alarm-red hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">Delete</button>
+          </div>
+
+          <form id="productEditorForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1" for="fId">Product ID (slug)</label>
+                <input id="fId" type="text" required placeholder="e.g. yale-3109" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono focus:outline-none focus:border-alarm-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1" for="fBadge">Badge</label>
+                <input id="fBadge" type="text" placeholder="e.g. Best Seller" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:border-alarm-red" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1" for="fName">Product Name</label>
+              <input id="fName" type="text" required placeholder="e.g. Yale 3109 Digital Mortice Door Lock" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:border-alarm-red" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1" for="fCategory">Category</label>
+                <select id="fCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:border-alarm-red">
+                  <option value="digital">digital — Digital Locks</option>
+                  <option value="locks">locks — Mechanical Locks</option>
+                  <option value="automotive">automotive — Automotive Keys</option>
+                  <option value="remotes">remotes — Remotes &amp; Batteries</option>
+                  <option value="gates">gates — Gate Automation</option>
+                  <option value="alarms">alarms — Burglar Alarms</option>
+                  <option value="cctv">cctv — CCTV Cameras</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1" for="fCategoryLabel">Category Display Label</label>
+                <input id="fCategoryLabel" type="text" required placeholder="e.g. Digital Locks" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:border-alarm-red" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-end">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1" for="fPrice">Supply Price (NZD)</label>
+                <input id="fPrice" type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:border-alarm-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1" for="fInstallPrice">Install Price (NZD)</label>
+                <input id="fInstallPrice" type="number" step="0.01" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:border-alarm-red" />
+              </div>
+              <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 cursor-pointer text-sm font-semibold">
+                <input id="fPoa" type="checkbox" class="accent-[#D91E2A] w-4 h-4" />
+                <span>POA Quote Only</span>
+              </label>
+            </div>
+
+            <!-- Image Path + Upload Photo -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center pt-1">
+              <div class="sm:col-span-3 flex justify-center">
+                <div class="w-28 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950 overflow-hidden flex items-center justify-center p-1">
+                  <img id="fImgPreview" src="assets/images/yale-3109.svg" alt="Preview" class="max-w-full max-h-full object-contain" />
+                </div>
+              </div>
+              <div class="sm:col-span-9 space-y-2">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1" for="fImage">Image Path or Data URL</label>
+                  <input id="fImage" type="text" placeholder="assets/images/yale-3109.svg" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono focus:outline-none focus:border-alarm-red" />
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold cursor-pointer transition-colors">
+                    Upload Photo (Auto-Compress JPEG)
+                    <input id="fImageUpload" type="file" accept="image/*" class="hidden" />
+                  </label>
+                  <span id="uploadNote" class="text-[11px] text-slate-500 dark:text-slate-400">Resized to max 800px wide for fast loading.</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1" for="fShortDesc">Short Description</label>
+              <textarea id="fShortDesc" rows="2" placeholder="Concise overview shown on product cards" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:border-alarm-red"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1" for="fSpecs">Key Specs (one bullet per line)</label>
+              <textarea id="fSpecs" rows="4" placeholder="Spec 1&#10;Spec 2&#10;Spec 3" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono focus:outline-none focus:border-alarm-red"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-alarm-red hover:bg-alarm-redDark text-white text-sm font-semibold transition-colors">Apply Changes to List</button>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Then click <strong>Save Live Preview</strong> or <strong>Download products-data.js</strong>.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CRM BOOKINGS & CART -->
+    <section id="tab-crm" class="adm-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Website Bookings -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-alarm-navy dark:text-white">CRM Jobs (<code class="text-xs font-mono">alarmlock_crm_state_v3</code>)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Bookings &amp; cart quote submissions stored locally in this browser.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="exportCrmBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">Export JSON</button>
+              <button type="button" id="clearCrmBtn" class="px-3 py-1.5 rounded-lg border border-red-200 dark:border-red-900 text-xs font-semibold text-alarm-red hover:bg-red-50 dark:hover:bg-red-950/40">Clear</button>
+            </div>
+          </div>
+          <div id="crmJobsMount" class="divide-y divide-slate-100 dark:divide-slate-800 max-h-[55vh] overflow-y-auto text-sm"></div>
+        </div>
+
+        <!-- Active Cart + Session Tools -->
+        <div class="space-y-5">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-extrabold text-alarm-navy dark:text-white">Active Cart (<code class="text-xs font-mono">alarmlock_nz_cart_v1</code>)</h2>
+              <button type="button" id="clearCartAdminBtn" class="px-3 py-1.5 rounded-lg border border-red-200 dark:border-red-900 text-xs font-semibold text-alarm-red hover:bg-red-50 dark:hover:bg-red-950/40">Clear Cart</button>
+            </div>
+            <div id="adminCartMount" class="text-sm text-slate-600 dark:text-slate-300 space-y-2"></div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
+            <h2 class="text-base font-extrabold text-alarm-navy dark:text-white">Browser Utilities</h2>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="resetLockyBtn" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">Reset Locky Session</button>
+              <button type="button" id="refreshCrmBtn" class="px-3.5 py-2 rounded-xl bg-alarm-navy text-white text-xs font-semibold hover:bg-slate-800">Refresh Snapshot</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRINT SUITE & LINKS -->
+    <section id="tab-tools" class="adm-panel hidden space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="card.html" class="block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-alarm-red rounded-2xl p-5 shadow-sm transition-colors">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-alarm-red">NFC / QR</span>
+          <h3 class="mt-1 font-extrabold text-alarm-navy dark:text-white">Digital Calling Card</h3>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Mel Garcia (.vcf download + QR drawer).</p>
+        </a>
+        <a href="flyer.html" class="block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-alarm-red rounded-2xl p-5 shadow-sm transition-colors">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-alarm-red">A4 Print</span>
+          <h3 class="mt-1 font-extrabold text-alarm-navy dark:text-white">Promotional Flyer</h3>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Full-page A4 flyer with AlarmLock branding.</p>
+        </a>
+        <a href="battery-stickers.html" class="block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-alarm-red rounded-2xl p-5 shadow-sm transition-colors">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-alarm-red">A4 Labels</span>
+          <h3 class="mt-1 font-extrabold text-alarm-navy dark:text-white">Battery Stickers</h3>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">12, 18, or 24 service stickers per page.</p>
+        </a>
+        <a href="print-a4-max.html" class="block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-alarm-red rounded-2xl p-5 shadow-sm transition-colors">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-alarm-red">Print Station</span>
+          <h3 class="mt-1 font-extrabold text-alarm-navy dark:text-white">A4 Max Station</h3>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">10-up 86mm &times; 54mm cards + 2&times; A5 flyers.</p>
+        </a>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-3">
+        <h2 class="text-base font-extrabold text-alarm-navy dark:text-white">Pre-Launch Setup Checklist</h2>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+          <li>Replace <code class="font-mono text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">ADMIN_PASSCODE</code> inside <code class="font-mono text-xs">admin.html</code> (default: <code class="font-mono text-xs">ALARMLOCK2026</code>) or protect via Cloudflare Access.</li>
+          <li>Update <code class="font-mono text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">#psplaLicenceDisplay</code> in <code class="font-mono text-xs">index.html</code> and <code class="font-mono text-xs">about.html</code> with AlarmLock's verified PSPLA licence number.</li>
+          <li>Confirm name/role and mobile (<code class="font-mono text-xs">021 946 115</code>) inside <code class="font-mono text-xs">card.html</code> and <code class="font-mono text-xs">print-a4-max.html</code>.</li>
+          <li>Storefront links: <a href="index.html" class="text-alarm-red font-semibold hover:underline">Home (SPA)</a> &bull; <a href="products.html" class="text-alarm-red font-semibold hover:underline">Products</a> &bull; <a href="about.html" class="text-alarm-red font-semibold hover:underline">About Us</a> &bull; <a href="contact.html" class="text-alarm-red font-semibold hover:underline">Contact</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="products-data.js"></script>
+  <script>
+    // Change this convenience passcode before publishing on static hosting.
+    // Note: Client-side checks on GitHub Pages are not strict security; use Cloudflare Access / Supabase Auth for real protection.
+    const ADMIN_PASSCODE = 'ALARMLOCK2026';
+    const ADMIN_SESSION_KEY = 'alarmlock_admin_unlocked_v26';
+    const OVERRIDE_KEY = 'alarmlock_nz_products_override_v1';
+    const CRM_KEY = 'alarmlock_crm_state_v3';
+    const CART_KEY = 'alarmlock_nz_cart_v1';
+    const THEME_KEY = 'alarmlock_site_theme';
+
+    const CAT_LABELS = {
+      digital: 'Digital Locks',
+      locks: 'Mechanical Locks',
+      automotive: 'Automotive Keys',
+      remotes: 'Remotes & Batteries',
+      gates: 'Gate Automation',
+      alarms: 'Burglar Alarms',
+      cctv: 'CCTV Cameras'
+    };
+
+    let products = [];
+    let selectedIndex = 0;
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function toast(msg) {
+      let el = document.getElementById('alToast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'alToast';
+        el.className = 'al-toast';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function applyTheme(mode) {
+      document.documentElement.classList.toggle('dark', mode === 'dark');
+      try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+    }
+
+    function updateStorageMeter() {
+      let bytes = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          bytes += (k.length + (localStorage.getItem(k) || '').length) * 2;
+        }
+      } catch (e) {}
+      const kb = (bytes / 1024).toFixed(1);
+      const mb = (bytes / (1024 * 1024)).toFixed(2);
+      const el = document.getElementById('storageMeter');
+      if (el) {
+        el.textContent = bytes > 1024 * 1024 ? `localStorage: ${mb} MB / ~5 MB` : `localStorage: ${kb} KB / ~5 MB`;
+      }
+      const badge = document.getElementById('overrideBadge');
+      if (badge) {
+        let hasOverride = false;
+        try { hasOverride = !!localStorage.getItem(OVERRIDE_KEY); } catch (e) {}
+        badge.classList.toggle('hidden', !hasOverride);
+      }
+    }
+
+    function loadProducts() {
+      try {
+        const raw = localStorage.getItem(OVERRIDE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            products = JSON.parse(JSON.stringify(parsed));
+            return;
+          }
+        }
+      } catch (e) {}
+      const base = (typeof ALARMLOCK_PRODUCTS !== 'undefined' && Array.isArray(ALARMLOCK_PRODUCTS)) ? ALARMLOCK_PRODUCTS : [];
+      products = JSON.parse(JSON.stringify(base));
+    }
+
+    function renderList() {
+      const q = (document.getElementById('admSearch').value || '').trim().toLowerCase();
+      document.getElementById('prodCount').textContent = products.length;
+      const mount = document.getElementById('admProductList');
+      const items = products.map((p, idx) => ({ p, idx })).filter(({ p }) => {
+        if (!q) return true;
+        return [p.id, p.name, p.category, p.categoryLabel, p.badge].join(' ').toLowerCase().includes(q);
+      });
+      if (!items.length) {
+        mount.innerHTML = '<p class="py-6 text-center text-xs text-slate-500">No matching products.</p>';
+        return;
+      }
+      mount.innerHTML = items.map(({ p, idx }) => {
+        const active = idx === selectedIndex;
+        const priceTxt = p.isPOA ? 'POA' : `$${Number(p.price || 0).toFixed(2)}`;
+        return `
+          <button type="button" data-idx="${idx}" class="w-full text-left py-2.5 px-2 rounded-xl flex items-center gap-3 transition-colors ${active ? 'bg-red-50 dark:bg-red-950/40 ring-1 ring-alarm-red/40' : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'}">
+            <img src="${esc(p.image || 'assets/images/yale-3109.svg')}" alt="" class="w-11 h-9 rounded-lg object-contain bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shrink-0 p-0.5" />
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold text-alarm-navy dark:text-white truncate">${esc(p.name)}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">${esc(p.categoryLabel || p.category)} &bull; ${esc(priceTxt)}</p>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function populateEditor(idx) {
+      const p = products[idx];
+      if (!p) return;
+      selectedIndex = idx;
+      document.getElementById('editorHeading').textContent = `Edit: ${p.name}`;
+      document.getElementById('fId').value = p.id || '';
+      document.getElementById('fName').value = p.name || '';
+      document.getElementById('fBadge').value = p.badge || '';
+      document.getElementById('fCategory').value = p.category || 'digital';
+      document.getElementById('fCategoryLabel').value = p.categoryLabel || CAT_LABELS[p.category] || '';
+      document.getElementById('fPrice').value = Number(p.price || 0);
+      document.getElementById('fInstallPrice').value = Number(p.installPrice || 0);
+      document.getElementById('fPoa').checked = Boolean(p.isPOA);
+      document.getElementById('fImage').value = p.image || '';
+      document.getElementById('fImgPreview').src = p.image || 'assets/images/yale-3109.svg';
+      document.getElementById('fShortDesc').value = p.shortDesc || '';
+      document.getElementById('fSpecs').value = Array.isArray(p.specs) ? p.specs.join('\n') : '';
+      renderList();
+    }
+
+    function applyEditorToArray() {
+      const p = products[selectedIndex];
+      if (!p) return false;
+      const isPOA = document.getElementById('fPoa').checked;
+      p.id = document.getElementById('fId').value.trim() || `item-${Date.now()}`;
+      p.name = document.getElementById('fName').value.trim() || 'Untitled Product';
+      p.badge = document.getElementById('fBadge').value.trim();
+      p.category = document.getElementById('fCategory').value;
+      p.categoryLabel = document.getElementById('fCategoryLabel').value.trim() || CAT_LABELS[p.category] || p.category;
+      p.price = isPOA ? 0 : Math.max(0, Number(document.getElementById('fPrice').value) || 0);
+      p.installPrice = isPOA ? 0 : Math.max(0, Number(document.getElementById('fInstallPrice').value) || 0);
+      p.isPOA = isPOA;
+      p.image = document.getElementById('fImage').value.trim() || 'assets/images/yale-3109.svg';
+      p.shortDesc = document.getElementById('fShortDesc').value.trim();
+      p.specs = document.getElementById('fSpecs').value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      document.getElementById('editorHeading').textContent = `Edit: ${p.name}`;
+      document.getElementById('fImgPreview').src = p.image;
+      renderList();
+      return true;
+    }
+
+    function buildProductsDataJs() {
+      const header = `// AlarmLock NZ v26 — White-Label Trade-Grade Security Product Catalogue\n// Note: Intrusion alarm and CCTV packages are supplied as tailored quotes (POA).\n\nconst ALARMLOCK_PRODUCTS = `;
+      return header + JSON.stringify(products, null, 2) + ';\n';
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function renderCrmPanel() {
+      const crmMount = document.getElementById('crmJobsMount');
+      let crm = { customers: [], jobs: [] };
+      try {
+        const raw = localStorage.getItem(CRM_KEY);
+        if (raw) crm = JSON.parse(raw) || crm;
+      } catch (e) {}
+      const jobs = Array.isArray(crm.jobs) ? crm.jobs.slice().reverse() : [];
+      if (!jobs.length) {
+        crmMount.innerHTML = '<p class="py-6 text-center text-xs text-slate-500">No bookings recorded in this browser yet.</p>';
+      } else {
+        crmMount.innerHTML = jobs.map((j) => `
+          <div class="py-3 space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <strong class="text-xs text-alarm-navy dark:text-white">${esc(j.customerName || 'Customer')} &mdash; ${esc(j.service || 'Service')}</strong>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${esc(j.ref || j.id)}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">${esc(j.email || '')} ${j.phone ? '&bull; ' + esc(j.phone) : ''} ${j.address ? '&bull; ' + esc(j.address) : ''}</p>
+            ${j.issue ? `<p class="text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line">${esc(j.issue)}</p>` : ''}
+          </div>
+        `).join('');
+      }
+
+      const cartMount = document.getElementById('adminCartMount');
+      let cart = [];
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        if (raw) cart = JSON.parse(raw) || [];
+      } catch (e) {}
+      if (!Array.isArray(cart) || !cart.length) {
+        cartMount.innerHTML = '<p class="text-xs text-slate-500">Cart is empty.</p>';
+      } else {
+        cartMount.innerHTML = cart.map((it) => `
+          <div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-slate-100 dark:border-slate-800 last:border-0">
+            <span class="truncate"><strong>${esc(it.qty || 1)}&times;</strong> ${esc(it.name)} (${esc(it.optionLabel || '')})</span>
+            <span class="font-semibold shrink-0">${it.isPOA ? 'POA' : '$' + (Number(it.unitPrice || 0) * Number(it.qty || 1)).toFixed(2)}</span>
+          </div>
+        `).join('');
+      }
+      updateStorageMeter();
+    }
+
+    function unlockPanel() {
+      document.getElementById('adminLockScreen').classList.add('hidden');
+      loadProducts();
+      if (products.length) populateEditor(0);
+      else renderList();
+      renderCrmPanel();
+      updateStorageMeter();
+    }
+
+    // Wire events
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') applyTheme('dark');
+      } catch (e) {}
+
+      document.getElementById('adminThemeBtn').addEventListener('click', () => {
+        applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+      });
+
+      document.getElementById('unlockForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('adminPassInput').value;
+        if (val === ADMIN_PASSCODE) {
+          try { sessionStorage.setItem(ADMIN_SESSION_KEY, '1'); } catch (err) {}
+          document.getElementById('unlockErr').classList.add('hidden');
+          document.getElementById('adminPassInput').value = '';
+          unlockPanel();
+        } else {
+          document.getElementById('unlockErr').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('lockAdminBtn').addEventListener('click', () => {
+        try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (err) {}
+        document.getElementById('adminLockScreen').classList.remove('hidden');
+      });
+
+      try {
+        if (sessionStorage.getItem(ADMIN_SESSION_KEY) === '1') unlockPanel();
+      } catch (err) {}
+
+      // Tabs
+      document.querySelectorAll('.adm-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.adm-tab').forEach((b) => {
+            const on = b.getAttribute('data-tab') === tab;
+            b.className = on
+              ? 'adm-tab px-4 py-2 rounded-xl text-sm font-semibold bg-alarm-navy text-white dark:bg-alarm-red transition-colors'
+              : 'adm-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-colors';
+          });
+          document.querySelectorAll('.adm-panel').forEach((p) => p.classList.add('hidden'));
+          document.getElementById(`tab-${tab}`).classList.remove('hidden');
+          if (tab === 'crm') renderCrmPanel();
+        });
+      });
+
+      document.getElementById('admSearch').addEventListener('input', renderList);
+      document.getElementById('admProductList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-idx]');
+        if (!btn) return;
+        populateEditor(Number(btn.getAttribute('data-idx')));
+      });
+
+      document.getElementById('fCategory').addEventListener('change', (e) => {
+        const labelInput = document.getElementById('fCategoryLabel');
+        if (CAT_LABELS[e.target.value]) labelInput.value = CAT_LABELS[e.target.value];
+      });
+
+      document.getElementById('fImage').addEventListener('input', (e) => {
+        const v = e.target.value.trim();
+        if (v) document.getElementById('fImgPreview').src = v;
+      });
+
+      // Photo upload -> compress to JPEG Data URL
+      document.getElementById('fImageUpload').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 800;
+            const scale = img.width > maxW ? (maxW / img.width) : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.80);
+            document.getElementById('fImage').value = dataUrl;
+            document.getElementById('fImgPreview').src = dataUrl;
+            document.getElementById('uploadNote').textContent = `Compressed to ${canvas.width}x${canvas.height} (~${Math.round(dataUrl.length * 0.75 / 1024)} KB).`;
+            toast('Photo ready — apply & save preview');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('productEditorForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (applyEditorToArray()) toast('Product updated in list');
+      });
+
+      document.getElementById('addProductBtn').addEventListener('click', () => {
+        const nextNum = products.length + 1;
+        products.push({
+          id: `new-product-${nextNum}`,
+          name: `New Security Product ${nextNum}`,
+          category: 'locks',
+          categoryLabel: 'Mechanical Locks',
+          image: 'assets/images/deadbolt-set.svg',
+          price: 0,
+          installPrice: 0,
+          isPOA: false,
+          badge: 'New',
+          shortDesc: 'Describe this product clearly for Auckland customers.',
+          specs: ['Key feature 1', 'Key feature 2']
+        });
+        populateEditor(products.length - 1);
+        toast('New product added — edit details & save');
+      });
+
+      document.getElementById('deleteProdBtn').addEventListener('click', () => {
+        if (!products.length) return;
+        const target = products[selectedIndex];
+        if (!confirm(`Delete "${target.name}" from the catalogue list?`)) return;
+        products.splice(selectedIndex, 1);
+        selectedIndex = Math.max(0, selectedIndex - 1);
+        if (products.length) populateEditor(selectedIndex);
+        else renderList();
+        toast('Product removed from list');
+      });
+
+      document.getElementById('saveOverrideBtn').addEventListener('click', () => {
+        if (products.length) applyEditorToArray();
+        try {
+          localStorage.setItem(OVERRIDE_KEY, JSON.stringify(products));
+          updateStorageMeter();
+          toast('Live preview saved for this browser!');
+        } catch (err) {
+          alert('Could not save to localStorage (possibly full due to large images). Export products-data.js instead.');
+        }
+      });
+
+      document.getElementById('downloadJsBtn').addEventListener('click', () => {
+        if (products.length) applyEditorToArray();
+        downloadFile('products-data.js', buildProductsDataJs(), 'application/javascript;charset=utf-8');
+        toast('Downloaded products-data.js');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        if (products.length) applyEditorToArray();
+        downloadFile('alarmlock-products-backup.json', JSON.stringify(products, null, 2), 'application/json;charset=utf-8');
+        toast('Exported JSON backup');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed) || !parsed.length) throw new Error('Expected non-empty JSON array.');
+            products = parsed;
+            populateEditor(0);
+            toast(`Imported ${products.length} products`);
+          } catch (err) {
+            alert('Invalid JSON backup: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+        if (!confirm('Clear live preview override and reload default products-data.js?')) return;
+        try { localStorage.removeItem(OVERRIDE_KEY); } catch (e) {}
+        loadProducts();
+        if (products.length) populateEditor(0);
+        updateStorageMeter();
+        toast('Reset to default catalogue');
+      });
+
+      // CRM & Utility actions
+      document.getElementById('exportCrmBtn').addEventListener('click', () => {
+        const raw = localStorage.getItem(CRM_KEY) || JSON.stringify({ customers: [], jobs: [] });
+        downloadFile('alarmlock-crm-backup.json', raw, 'application/json;charset=utf-8');
+        toast('Exported CRM JSON');
+      });
+
+      document.getElementById('clearCrmBtn').addEventListener('click', () => {
+        if (!confirm('Clear locally stored website bookings in alarmlock_crm_state_v3?')) return;
+        try { localStorage.removeItem(CRM_KEY); } catch (e) {}
+        renderCrmPanel();
+        toast('Cleared local CRM entries');
+      });
+
+      document.getElementById('clearCartAdminBtn').addEventListener('click', () => {
+        try { localStorage.removeItem(CART_KEY); } catch (e) {}
+        renderCrmPanel();
+        toast('Cart cleared');
+      });
+
+      document.getElementById('resetLockyBtn').addEventListener('click', () => {
+        try {
+          ['alarmlock_locky_chat_v1', 'alarmlock_locky_mute_v1', 'alarmlock_locky_teaser_v1'].forEach((k) => sessionStorage.removeItem(k));
+        } catch (e) {}
+        toast('Locky session reset');
+      });
+
+      document.getElementById('refreshCrmBtn').addEventListener('click', () => {
+        renderCrmPanel();
+        toast('Refreshed snapshot');
+      });
+    });
+  </script>
+</body>
+</html>

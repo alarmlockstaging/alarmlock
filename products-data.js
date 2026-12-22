@@ -1,4 +1,4 @@
-// AlarmLock NZ v19 — White-Label Trade-Grade Security Product Catalogue
+// AlarmLock NZ v26 — White-Label Trade-Grade Security Product Catalogue
 // Note: Intrusion alarm and CCTV packages are supplied as tailored quotes (POA).
 
 const ALARMLOCK_PRODUCTS = [

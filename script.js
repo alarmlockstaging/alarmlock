@@ -1,7 +1,8 @@
-// AlarmLock NZ v25 — Unified SPA, Storefront Cart, Quick-View, Checklist & CRM Booking Sync
+// AlarmLock NZ v26 — Unified SPA, Storefront Cart, Quick-View, Checklist, Admin Live-Preview & CRM Booking Sync
 const CRM_STORAGE_KEY = 'alarmlock_crm_state_v3';
 const CART_STORAGE_KEY = 'alarmlock_nz_cart_v1';
 const THEME_STORAGE_KEY = 'alarmlock_site_theme';
+const PRODUCTS_OVERRIDE_KEY = 'alarmlock_nz_products_override_v1';
 
 let activeCategory = 'all';
 let lastBookingSummary = '';
@@ -134,6 +135,13 @@ function openBooking(preselectService) {
 
 // Products Catalogue (reads all 14 items from products-data.js)
 function getCatalogue() {
+  try {
+    const raw = localStorage.getItem(PRODUCTS_OVERRIDE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {}
   return (typeof ALARMLOCK_PRODUCTS !== 'undefined' && Array.isArray(ALARMLOCK_PRODUCTS)) ? ALARMLOCK_PRODUCTS : [];
 }
 

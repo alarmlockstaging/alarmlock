@@ -1,4 +1,4 @@
-// Locky — Interactive AlarmLock NZ Security Assistant Chatbot (v25)
+// Locky — Interactive AlarmLock NZ Security Assistant Chatbot (v26)
 (function () {
   if (document.getElementById("lockyFab")) return;
 
